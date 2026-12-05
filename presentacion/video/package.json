@@ -1,0 +1,21 @@
+{
+  "name": "pulso-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "estudio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Pulso salida/Pulso-promo.mp4 --codec h264 --crf 18",
+    "render:sin-texto": "remotion render src/index.ts Pulso salida/Pulso-promo-sin-subtitulos.mp4 --codec h264 --crf 18 --props={\"subtitulos\":false}"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "typescript": "6.0.3"
+  }
+}
