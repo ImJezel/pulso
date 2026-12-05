@@ -1,0 +1,176 @@
+{
+ "dosis": [
+  {
+   "tipo": "toque",
+   "t": 2.937
+  },
+  {
+   "tipo": "toque",
+   "t": 5.703
+  },
+  {
+   "tipo": "toque",
+   "t": 8.049
+  }
+ ],
+ "registrar": [
+  {
+   "tipo": "toque",
+   "t": 1.556
+  },
+  {
+   "tipo": "toque",
+   "t": 3.403
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.196
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.342
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.489
+  },
+  {
+   "tipo": "toque",
+   "t": 6.085
+  },
+  {
+   "tipo": "toque",
+   "t": 7.926
+  }
+ ],
+ "medicamento": [
+  {
+   "tipo": "toque",
+   "t": 1.563
+  },
+  {
+   "tipo": "toque",
+   "t": 3.819
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.613
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.765
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.916
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.076
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.226
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.375
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.543
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.704
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.853
+  },
+  {
+   "tipo": "tecla",
+   "t": 6.002
+  },
+  {
+   "tipo": "tecla",
+   "t": 6.169
+  },
+  {
+   "tipo": "tecla",
+   "t": 6.33
+  },
+  {
+   "tipo": "tecla",
+   "t": 6.491
+  },
+  {
+   "tipo": "toque",
+   "t": 8.09
+  },
+  {
+   "tipo": "tecla",
+   "t": 8.879
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.03
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.18
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.331
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.48
+  },
+  {
+   "tipo": "toque",
+   "t": 11.327
+  },
+  {
+   "tipo": "toque",
+   "t": 13.176
+  }
+ ],
+ "historial": [
+  {
+   "tipo": "toque",
+   "t": 1.557
+  },
+  {
+   "tipo": "toque",
+   "t": 3.469
+  }
+ ],
+ "informe": [
+  {
+   "tipo": "toque",
+   "t": 1.555
+  }
+ ],
+ "accesible": [
+  {
+   "tipo": "toque",
+   "t": 2.343
+  },
+  {
+   "tipo": "toque",
+   "t": 5.121
+  }
+ ],
+ "laptop": [
+  {
+   "tipo": "toque",
+   "t": 2.172
+  },
+  {
+   "tipo": "toque",
+   "t": 5.221
+  }
+ ]
+}

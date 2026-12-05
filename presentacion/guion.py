@@ -66,7 +66,7 @@ CHECK = [
     "Un día antes: entrar a supabase.com y comprobar que el proyecto «pulso» está activo (si dice Paused, pulsar Restore y esperar 5–10 minutos). El plan gratis lo pausa tras 7 días sin uso.",
     "Un día antes: npm run dev, crear una cuenta de prueba y recorrer la demo completa una vez.",
     "Correr npm test y npm run test:integracion para comprobar que todo pasa.",
-    "Llevar el video Pulso-promo.mp4 en la laptop Y en una memoria USB (no depender de internet).",
+    "Llevar el video Pulso-anuncio.mp4 en la laptop Y en una memoria USB (no depender de internet).",
     "Antes de empezar: abrir en pestañas listas la app (localhost:5173), las diapositivas y una terminal en la carpeta del proyecto.",
     "Laptop cargada, cargador, adaptador HDMI. Zoom del navegador al 125 % para que se lea en el proyector.",
     "Ventana de la app en tamaño teléfono (F12 → modo dispositivo, iPhone 12) para que se vea como en el celular.",
@@ -112,9 +112,9 @@ li {{ margin-bottom: 4px; }}
 {tabla(["Minuto","Parte","Quién habla","Diapositivas"], TIEMPOS, ["14%","40%","28%","18%"])}
 
 <h2>2. Voz en off del video (1:24)</h2>
-<p>Graben mirando <code>Pulso-promo-con-subtitulos.mp4</code>: cada frase aparece en pantalla justo cuando le toca. Hablen despacio y con calma, como un anuncio.</p>
+<p>Graben mirando <code>Pulso-anuncio-con-subtitulos.mp4</code>: cada frase aparece en pantalla justo cuando le toca. Hablen despacio y con calma, como un anuncio.</p>
 {tabla(["Tiempo","Voz","Texto a leer"], VOZ, ["12%","11%","77%"])}
-<div class="nota"><b>Cómo montarla:</b> graben con el celular en un cuarto sin eco (una toma por frase o todo seguido). Luego, en <b>Clipchamp</b> (viene con Windows) o <b>CapCut</b>: importar <code>Pulso-promo.mp4</code> (sin subtítulos), arrastrar el audio debajo y alinear cada frase al inicio de su escena. Otra opción: pásenme el audio y lo uno yo con el video.</div>
+<div class="nota"><b>Cómo montarla:</b> graben con el celular en un cuarto sin eco (una toma por frase o todo seguido). Luego, en <b>Clipchamp</b> (viene con Windows) o <b>CapCut</b>: importar <code>Pulso-anuncio.mp4</code> (sin subtítulos), arrastrar el audio debajo y alinear cada frase al inicio de su escena. Otra opción: pásenme el audio y lo uno yo con el video.</div>
 
 <h1 class="salto">3. Demo en vivo, paso a paso (6:00–13:00)</h1>
 <p><b>Rebeca</b> maneja la app y <b>Jezel</b> explica. Si va lento, se salta el paso 6 (medicamento) y el 9 (accesibilidad).</p>

@@ -10,6 +10,6 @@ export const Raiz = () => (
     fps={FPS}
     width={1920}
     height={1080}
-    defaultProps={{ subtitulos: true }}
+    defaultProps={{ subtitulos: true, musica: true }}
   />
 )
