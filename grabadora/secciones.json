@@ -1,0 +1,345 @@
+{
+ "total": 986.1,
+ "secciones": [
+  {
+   "n": 1,
+   "id": "gancho",
+   "bloque": "Anuncio",
+   "voz": "Rebeca",
+   "texto": "¿Alguna vez se te olvidó la pastilla de la presión?",
+   "inicio": 0,
+   "duracion": 6,
+   "video": "v/01-gancho.mp4"
+  },
+  {
+   "n": 2,
+   "id": "problema",
+   "bloque": "Anuncio",
+   "voz": "Jezel",
+   "texto": "Miles de dominicanos llevan su tratamiento en una libreta… que se pierde, se moja y nunca anota lo que se olvidó.",
+   "inicio": 6,
+   "duracion": 9,
+   "video": "v/02-problema.mp4"
+  },
+  {
+   "n": 3,
+   "id": "logo",
+   "bloque": "Anuncio",
+   "voz": "Rebeca",
+   "texto": "Por eso creamos Pulso: tu libreta de salud, siempre contigo.",
+   "inicio": 15,
+   "duracion": 6,
+   "video": "v/03-logo.mp4"
+  },
+  {
+   "n": 4,
+   "id": "dosis",
+   "bloque": "Anuncio",
+   "voz": "Jezel",
+   "texto": "Pulso te muestra las dosis del día. Con un toque marcas «Tomé», y si te equivocas, lo deshaces. La cinta del día te dice cómo vas sin leer nada.",
+   "inicio": 21,
+   "duracion": 12,
+   "video": "v/04-dosis.mp4"
+  },
+  {
+   "n": 5,
+   "id": "mediciones",
+   "bloque": "Anuncio",
+   "voz": "Rebeca",
+   "texto": "Registrar la presión, la glucosa o el peso toma tres toques. Y Pulso te dice si está dentro del rango que te dio tu médico, sin diagnosticar nunca.",
+   "inicio": 33,
+   "duracion": 12,
+   "video": "v/05-mediciones.mp4"
+  },
+  {
+   "n": 6,
+   "id": "informe",
+   "bloque": "Anuncio",
+   "voz": "Jezel",
+   "texto": "Antes de la consulta, generas un informe con tus tendencias y tu adherencia, listo para imprimir o enviar en PDF.",
+   "inicio": 45,
+   "duracion": 10,
+   "video": "v/06-informe.mp4"
+  },
+  {
+   "n": 7,
+   "id": "pilares",
+   "bloque": "Anuncio",
+   "voz": "Rebeca",
+   "texto": "Es accesible, con texto grande y alto contraste. Funciona sin internet. Y tus datos están protegidos para que solo tú los veas.",
+   "inicio": 55,
+   "duracion": 11,
+   "video": "v/07-pilares.mp4"
+  },
+  {
+   "n": 8,
+   "id": "tecnologia",
+   "bloque": "Anuncio",
+   "voz": "Jezel",
+   "texto": "Lo construimos con React, TypeScript y Supabase, y lo respaldan 84 pruebas automáticas y 6 contra la base de datos real.",
+   "inicio": 66,
+   "duracion": 10,
+   "video": "v/08-tecnologia.mp4"
+  },
+  {
+   "n": 9,
+   "id": "cierre",
+   "bloque": "Anuncio",
+   "voz": "Ambos",
+   "texto": "Pulso. Hecho por Jezel Pujols y Rebeca Astacio, para el ITLA.",
+   "inicio": 76,
+   "duracion": 8.0,
+   "video": "v/09-cierre.mp4"
+  },
+  {
+   "n": 10,
+   "id": "portada",
+   "bloque": "Introducción",
+   "voz": "Jezel",
+   "texto": "Hola. Somos Jezel Pujols y Rebeca Astacio, de Programación III, y este es Pulso: una aplicación web para llevar el control del tratamiento de la hipertensión y la diabetes. En los próximos minutos les vamos a contar qué problema resuelve, con qué la construimos y cómo funciona por dentro. Después la veremos funcionando y les mostraremos los resultados de las pruebas.",
+   "inicio": 84.0,
+   "duracion": 32.0,
+   "video": "v/10-portada.mp4"
+  },
+  {
+   "n": 11,
+   "id": "problema",
+   "bloque": "Introducción",
+   "voz": "Rebeca",
+   "texto": "Empecemos por el problema. En República Dominicana, muchas personas con hipertensión o diabetes toman entre dos y cinco medicamentos al día, en horarios distintos, y se miden la presión o la glucosa varias veces por semana. Todo eso lo anotan en una libreta de papel que llevan a la consulta cada tres meses. Esa libreta se pierde, se moja y, lo más grave, nunca registra lo que no pasó: nadie anota la pastilla que se le olvidó. Así, el médico termina decidiendo con información incompleta. Diseñamos Pulso pensando en tres personas. Doña Altagracia, de sesenta y tres años, hipertensa y con la vista cansada, que necesita no olvidar la pastilla de la mañana. Ramón, de cincuenta y uno, diabético y chofer, que necesita anotar su glucosa en segundos. Por último, Yaneiris, de treinta y cuatro, que cuida a su mamá desde otra provincia y quiere saber si está cumpliendo el tratamiento.",
+   "inicio": 116.0,
+   "duracion": 75.0,
+   "video": "v/11-problema.mp4"
+  },
+  {
+   "n": 12,
+   "id": "objetivos",
+   "bloque": "Introducción",
+   "voz": "Rebeca",
+   "texto": "Nuestro objetivo general fue desarrollar una aplicación web que reemplace esa libreta. Que recuerde y registre las dosis, que guarde los signos vitales comparándolos con el rango del médico, y que genere un informe para llevar a la consulta. Para lograrlo nos pusimos cinco objetivos específicos. Registrar cada dosis en dos toques y poder deshacerla. Comparar cada medición con el rango del médico, sin diagnosticar nunca. Guardar los datos en una base de datos segura, separada por paciente. Funcionar sin internet y ser accesible. Y comprobar todo con pruebas automáticas.",
+   "inicio": 191.0,
+   "duracion": 46.0,
+   "video": "v/12-objetivos.mp4"
+  },
+  {
+   "n": 13,
+   "id": "tecnologias",
+   "bloque": "Tecnologías",
+   "voz": "Jezel",
+   "texto": "Ahora, las tecnologías. La interfaz está hecha con React diecinueve y TypeScript. TypeScript nos obliga a declarar la forma exacta de cada dato, y eso evita errores en información de salud. Usamos Vite para el desarrollo y para generar una aplicación web progresiva, que se instala en el teléfono como cualquier aplicación y funciona sin conexión. Los estilos están hechos con Tailwind y con los colores propios de Pulso. Para la base de datos elegimos Supabase, que nos da PostgreSQL, cuentas de usuario y seguridad a nivel de fila, sin tener que mantener un servidor propio. Las pruebas las escribimos con Vitest y Testing Library, y todo el código está en GitHub, con su historial de cambios.",
+   "inicio": 237.0,
+   "duracion": 59.0,
+   "video": "v/13-tecnologias.mp4"
+  },
+  {
+   "n": 14,
+   "id": "arquitectura",
+   "bloque": "Tecnologías",
+   "voz": "Jezel",
+   "texto": "La arquitectura es un monolito del lado del cliente, organizado en cuatro capas. Arriba están las pantallas, hechas con React. Debajo, el estado global de React, que también maneja el botón de deshacer y la sesión del usuario. Luego, la lógica: funciones puras que calculan los rangos, la adherencia, las fechas y las validaciones, y que se pueden probar sin internet. Y abajo, la capa de datos, con una copia local para trabajar sin conexión y la sincronización con Supabase. Lo importante de este diseño es que las pantallas no saben que existe una base de datos. Por eso pudimos conectar Supabase sin reescribir ninguna pantalla.",
+   "inicio": 296.0,
+   "duracion": 53.0,
+   "video": "v/14-arquitectura.mp4"
+  },
+  {
+   "n": 15,
+   "id": "estructura",
+   "bloque": "Tecnologías",
+   "voz": "Rebeca",
+   "texto": "Así está organizado el repositorio. En la carpeta supabase está el esquema de la base de datos, escrito como migraciones de SQL. En la carpeta del código fuente están las pantallas, los componentes reutilizables, el estado y la lógica. En la carpeta de pruebas están las unitarias y las de integración. Y en la de utilidades, las herramientas que usamos para tomar capturas y auditar la accesibilidad. Además, la guía del proyecto explica cómo instalarlo y ejecutarlo paso a paso.",
+   "inicio": 349.0,
+   "duracion": 41.0,
+   "video": "v/15-estructura.mp4"
+  },
+  {
+   "n": 16,
+   "id": "codigo-bd",
+   "bloque": "Código",
+   "voz": "Jezel",
+   "texto": "Veamos algo de código. Esta es la migración de la base de datos. Cada tabla tiene una columna con el identificador del usuario en Supabase, y la clave primaria es compuesta: el usuario más el identificador del registro, para que nunca choquen entre cuentas. Lo más importante es esta política de seguridad a nivel de fila. Se aplica a las nueve tablas y dice que una fila solo se puede leer o escribir si ese identificador corresponde al usuario que hace la consulta. Además, al rol anónimo se le quitan todos los permisos. Esto significa que la seguridad no depende del código del navegador: aunque alguien lo modifique, la base de datos no le entrega los datos de otro paciente.",
+   "inicio": 390.0,
+   "duracion": 60.0,
+   "video": "v/16-codigo-bd.mp4"
+  },
+  {
+   "n": 17,
+   "id": "codigo-cambios",
+   "bloque": "Código",
+   "voz": "Jezel",
+   "texto": "Este es el corazón de la sincronización: la función que calcula los cambios. Primero, la función diferencia compara dos listas por su identificador y devuelve qué hay que guardar y qué hay que borrar. Después, esta función recibe lo último que el servidor confirmó y el estado actual, y aplica esa comparación a cada colección. Así, si el paciente marca una dosis, al servidor viaja solo esa dosis, y no toda su información. Como es una función pura, la probamos sin internet, con dieciocho pruebas.",
+   "inicio": 450.0,
+   "duracion": 43.0,
+   "video": "v/17-codigo-cambios.mp4"
+  },
+  {
+   "n": 18,
+   "id": "codigo-sync",
+   "bloque": "Código",
+   "voz": "Rebeca",
+   "texto": "Y así se usa. La lógica de sincronización guarda la copia que el servidor confirmó y, cuatrocientos milisegundos después de cada cambio, envía la diferencia. Si mientras se envía llega otro cambio, se marca para repetir, así nunca hay dos envíos a la vez. Si no hay internet, la copia confirmada no avanza, entonces en el siguiente intento se envía todo lo pendiente. Además, al abrir la aplicación primero se sube lo pendiente y después se descarga lo del servidor. En el orden contrario, lo del servidor sobrescribiría lo que la persona hizo sin conexión.",
+   "inicio": 493.0,
+   "duracion": 48.0,
+   "video": "v/18-codigo-sync.mp4"
+  },
+  {
+   "n": 19,
+   "id": "codigo-rangos",
+   "bloque": "Código",
+   "voz": "Rebeca",
+   "texto": "Ahora, la regla clínica. La función que clasifica cada medición la compara con el rango del médico. Si está adentro, queda en rango. Hasta un diez por ciento afuera, marca atención. Y más allá, fuera de rango. Además, empieza con una regla muy importante: si el perfil no tiene rangos, devuelve sin referencia y la aplicación no colorea nada. Pulso nunca inventa un rango normal, porque eso sería dar una opinión médica.",
+   "inicio": 541.0,
+   "duracion": 37.0,
+   "video": "v/19-codigo-rangos.mp4"
+  },
+  {
+   "n": 20,
+   "id": "codigo-prueba",
+   "bloque": "Código",
+   "voz": "Jezel",
+   "texto": "Y esta es una de nuestras pruebas de integración, la que más nos importa. Se conecta a la base de datos real con dos usuarios de prueba. El usuario B intenta leer las mediciones sin filtro y con el identificador del usuario A, y en los dos casos recibe una lista vacía. Luego intenta escribir sobre el perfil de A, y la base de datos lo rechaza. Al final comprobamos que los datos de A siguen intactos. Esta prueba demuestra que la seguridad funciona de verdad.",
+   "inicio": 578.0,
+   "duracion": 44.0,
+   "video": "v/20-codigo-prueba.mp4"
+  },
+  {
+   "n": 21,
+   "id": "demo-entrar",
+   "bloque": "Demostración",
+   "voz": "Rebeca",
+   "texto": "Ahora veamos Pulso funcionando. Esta es la pantalla para entrar. La persona escribe su correo y su contraseña, y puede marcar la opción mostrar contraseña para revisar lo que escribió. Si es su primera vez, con un toque cambia a crear una cuenta nueva.",
+   "inicio": 622.0,
+   "duracion": 26.867,
+   "video": "v/21-demo-entrar.mp4"
+  },
+  {
+   "n": 22,
+   "id": "demo-bienvenida",
+   "bloque": "Demostración",
+   "voz": "Rebeca",
+   "texto": "La primera vez, Pulso pide tres cosas, una por pantalla. El nombre. Las condiciones que tiene. Y, en el tercer paso, los rangos que le dio su médico. Si no los sabe, los puede dejar en blanco y ponerlos después.",
+   "inicio": 648.867,
+   "duracion": 36.633,
+   "video": "v/22-demo-bienvenida.mp4"
+  },
+  {
+   "n": 23,
+   "id": "demo-hoy",
+   "bloque": "Demostración",
+   "voz": "Jezel",
+   "texto": "Esta es la pantalla Hoy, la que más se usa. Arriba está la cinta del día: cada punto es una dosis. Verde es tomada y vacío es pendiente. Debajo están las dosis, con dos botones grandes. La persona toca Tomé, y si se equivocó, tiene ocho segundos para deshacerlo.",
+   "inicio": 685.5,
+   "duracion": 26.567,
+   "video": "v/23-demo-hoy.mp4"
+  },
+  {
+   "n": 24,
+   "id": "demo-registrar",
+   "bloque": "Demostración",
+   "voz": "Rebeca",
+   "texto": "Registrar una medición toma tres toques. Elegimos glucosa, escribimos el valor, indicamos si fue en ayunas o después de comer, y guardamos. Pulso dice con palabras si el valor está dentro del rango del médico.",
+   "inicio": 712.067,
+   "duracion": 20.0,
+   "video": "v/24-demo-registrar.mp4"
+  },
+  {
+   "n": 25,
+   "id": "demo-medicamento",
+   "bloque": "Demostración",
+   "voz": "Jezel",
+   "texto": "Agregar un medicamento también es sencillo: el nombre, la dosis tal como aparece en la caja, y las horas en que toca. Al guardar, la dosis aparece de inmediato en la pantalla Hoy.",
+   "inicio": 732.067,
+   "duracion": 19.0,
+   "video": "v/25-demo-medicamento.mp4"
+  },
+  {
+   "n": 26,
+   "id": "demo-historial",
+   "bloque": "Demostración",
+   "voz": "Rebeca",
+   "texto": "En el historial se elige el tipo de medición y el período. La franja verde del gráfico es el rango del médico: de un vistazo se ve si la presión o la glucosa han subido o bajado. Debajo hay un resumen con el promedio, el valor más alto y el más bajo.",
+   "inicio": 751.067,
+   "duracion": 28.0,
+   "video": "v/26-demo-historial.mp4"
+  },
+  {
+   "n": 27,
+   "id": "demo-citas",
+   "bloque": "Demostración",
+   "voz": "Rebeca",
+   "texto": "En citas se anotan las consultas: el médico, la especialidad, la fecha y el lugar. Con agregar al calendario, la cita pasa al calendario del teléfono.",
+   "inicio": 779.067,
+   "duracion": 23.833,
+   "video": "v/27-demo-citas.mp4"
+  },
+  {
+   "n": 28,
+   "id": "demo-informe",
+   "bloque": "Demostración",
+   "voz": "Jezel",
+   "texto": "Y este es el informe para el médico: los datos del paciente, sus medicamentos, la adherencia y todas las mediciones del período. Se imprime o se guarda en PDF, para enviarlo por WhatsApp o llevarlo a la consulta.",
+   "inicio": 802.9,
+   "duracion": 23.433,
+   "video": "v/28-demo-informe.mp4"
+  },
+  {
+   "n": 29,
+   "id": "demo-accesible",
+   "bloque": "Demostración",
+   "voz": "Rebeca",
+   "texto": "En ajustes, la persona puede agrandar el texto o activar el alto contraste, y toda la aplicación cambia al instante. Pensamos en Doña Altagracia, que tiene la vista cansada.",
+   "inicio": 826.333,
+   "duracion": 24.767,
+   "video": "v/29-demo-accesible.mp4"
+  },
+  {
+   "n": 30,
+   "id": "demo-laptop",
+   "bloque": "Demostración",
+   "voz": "Jezel",
+   "texto": "Y como es una aplicación web, funciona igual en la computadora, con la misma cuenta y los mismos datos.",
+   "inicio": 851.1,
+   "duracion": 12.0,
+   "video": "v/30-demo-laptop.mp4"
+  },
+  {
+   "n": 31,
+   "id": "pruebas",
+   "bloque": "Pruebas",
+   "voz": "Jezel",
+   "texto": "Pasemos a los resultados de las pruebas. Al lanzar las pruebas automáticas se ejecutan ochenta y cuatro pruebas unitarias en siete archivos: rangos, adherencia, fechas, almacenamiento, la capa remota, la sincronización y las validaciones. Todas pasan. Además tenemos seis pruebas de integración que se conectan a la base de datos real, y también pasan. Las pruebas encontraron errores reales. Por ejemplo, la edad se calculaba con un año de menos el día del cumpleaños. Y usando la misma cuenta en dos teléfonos, uno podía quedarse bloqueado. Los corregimos y dejamos pruebas para que no vuelvan a pasar.",
+   "inicio": 863.1,
+   "duracion": 49.0,
+   "video": "v/31-pruebas.mp4"
+  },
+  {
+   "n": 32,
+   "id": "conclusiones",
+   "bloque": "Cierre",
+   "voz": "Rebeca",
+   "texto": "En conclusión, construimos una aplicación que funciona de verdad, con cinco módulos conectados a una base de datos real. La pensamos para quien la usa: con botones grandes, lenguaje claro y sin dar consejos médicos. Aprendimos que la seguridad debe estar en la base de datos, y no solo en el código. Y que las pruebas no son un trámite: encontraron errores que nosotros no veíamos usando la aplicación.",
+   "inicio": 912.1,
+   "duracion": 36.0,
+   "video": "v/32-conclusiones.mp4"
+  },
+  {
+   "n": 33,
+   "id": "mejoras",
+   "bloque": "Cierre",
+   "voz": "Rebeca",
+   "texto": "Con más tiempo, agregaríamos la recuperación de la contraseña por correo y notificaciones a la hora de cada dosis. También una cuenta para que la cuidadora vea el resumen de su familiar, la conexión con tensiómetros y glucómetros, y, sobre todo, probaríamos la aplicación con pacientes reales.",
+   "inicio": 948.1,
+   "duracion": 25.0,
+   "video": "v/33-mejoras.mp4"
+  },
+  {
+   "n": 34,
+   "id": "cierre",
+   "bloque": "Cierre",
+   "voz": "Ambos",
+   "texto": "Gracias por su atención. Somos Jezel Pujols y Rebeca Astacio, y esto fue Pulso: tu libreta de salud, siempre contigo.",
+   "inicio": 973.1,
+   "duracion": 13.0,
+   "video": "v/34-cierre.mp4"
+  }
+ ]
+}

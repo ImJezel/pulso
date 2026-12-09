@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso · Grabadora de voz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta: #14312B; --salvia: #4E8C7A; --salvia-f: #3A6B5C; --salvia-s: #E3EEEA; --lino: #F6F3EC;
+    --papel: #FFFFFF; --ambar: #C87A2C; --ambar-c: #E9B577; --ambar-t: #8A5316; --ladrillo: #A33B2A; --bruma: #5C6B66; --borde: #DCE5E1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Public Sans', system-ui, sans-serif; background: var(--lino); color: var(--tinta); }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+  .titulo { font-family: 'Fraunces', Georgia, serif; font-weight: 700; }
+  header { display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: var(--tinta); color: var(--lino); flex-wrap: wrap; }
+  header .titulo { font-size: 26px; display: flex; align-items: center; gap: 10px; }
+  header .esp { flex: 1; }
+  .progreso { min-width: 260px; }
+  .progreso .barra { height: 10px; border-radius: 6px; background: rgba(246,243,236,0.18); overflow: hidden; margin-top: 4px; }
+  .progreso .barra div { height: 100%; background: var(--ambar-c); transition: width .3s; }
+  .btn { border: 2px solid transparent; border-radius: 12px; padding: 10px 18px; font-weight: 700; min-height: 46px; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-claro { background: var(--lino); color: var(--tinta); }
+  .btn-prim { background: var(--salvia-f); color: #fff; }
+  .btn-sec { background: var(--papel); color: var(--tinta); border-color: var(--borde); }
+  .btn-rojo { background: var(--ladrillo); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  main { display: grid; grid-template-columns: 340px 1fr; height: calc(100vh - 76px); }
+  aside { overflow-y: auto; border-right: 1px solid var(--borde); background: #FBFAF6; }
+  aside .grupo { padding: 14px 18px 4px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ambar-t); }
+  .item { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 18px; border-left: 5px solid transparent; }
+  .item:hover { background: var(--salvia-s); }
+  .item.actual { background: var(--papel); border-left-color: var(--ambar); }
+  .item .num { width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--salvia-s); color: var(--salvia-f); }
+  .item.lista .num { background: var(--salvia-f); color: #fff; }
+  .item .txt { flex: 1; min-width: 0; }
+  .item .txt b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .txt span { font-size: 13px; color: var(--bruma); }
+  .zona { overflow-y: auto; padding: 22px 28px 40px; }
+  .cab { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cab h1 { margin: 0; font-size: 30px; }
+  .chip { padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 800; }
+  .chip.Jezel { background: #E3EEEA; color: #2F6B5B; } .chip.Rebeca { background: #F8EEDF; color: var(--ambar-t); } .chip.Ambos { background: var(--tinta); color: var(--lino); }
+  .escenario { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 22px; }
+  .video { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 16/9; box-shadow: 0 20px 50px rgba(11,31,26,.2); }
+  .video video { width: 100%; height: 100%; display: block; }
+  .cuenta { position: absolute; inset: 0; display: none; place-items: center; background: rgba(11,31,26,.65); color: #fff; font-size: 140px; }
+  .cuenta.ver { display: grid; }
+  .grabando { position: absolute; top: 14px; left: 14px; display: none; align-items: center; gap: 8px; background: var(--ladrillo); color: #fff; font-weight: 800; padding: 6px 14px; border-radius: 999px; }
+  .grabando.ver { display: flex; }
+  .grabando i { width: 12px; height: 12px; border-radius: 50%; background: #fff; animation: lat 1s infinite; }
+  @keyframes lat { 50% { opacity: .2; } }
+  .tiempo { height: 12px; border-radius: 6px; background: var(--borde); margin-top: 12px; position: relative; overflow: hidden; }
+  .tiempo div { position: absolute; inset: 0 auto 0 0; background: var(--salvia); width: 0; }
+  .tiempo.pasado div { background: var(--ladrillo); }
+  .meta { display: flex; justify-content: space-between; font-size: 14px; color: var(--bruma); margin-top: 6px; }
+  .prompter { background: var(--papel); border-radius: 18px; padding: 20px 22px; font-size: 22px; line-height: 1.55; box-shadow: 0 10px 30px rgba(11,31,26,.08); max-height: 420px; overflow-y: auto; }
+  .prompter span { transition: background .2s, color .2s; border-radius: 6px; }
+  .prompter span.ya { color: #9AA6A2; }
+  .prompter span.ahora { background: #F8EEDF; color: var(--tinta); }
+  .controles { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 18px 0 8px; }
+  .rec { width: 74px; height: 74px; border-radius: 50%; border: 6px solid #fff; background: var(--ladrillo); box-shadow: 0 0 0 3px var(--ladrillo); }
+  .rec.parar { border-radius: 18px; background: var(--tinta); box-shadow: 0 0 0 3px var(--tinta); }
+  .nivel { width: 160px; height: 14px; border-radius: 7px; background: var(--borde); overflow: hidden; }
+  .nivel div { height: 100%; width: 0; background: linear-gradient(90deg, var(--salvia), var(--ambar)); }
+  .tomas h2 { font-size: 20px; margin: 24px 0 10px; }
+  .toma { display: flex; align-items: center; gap: 12px; background: var(--papel); border: 2px solid var(--borde); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; flex-wrap: wrap; }
+  .toma.elegida { border-color: var(--salvia-f); background: #F2F8F5; }
+  .toma .info { flex: 1; min-width: 160px; }
+  .toma .info b { display: block; }
+  .toma .info span { font-size: 13px; color: var(--bruma); }
+  .vacio { color: var(--bruma); background: var(--papel); border: 2px dashed var(--borde); border-radius: 14px; padding: 16px; }
+  .aviso { background: #F8EEDF; border-left: 5px solid var(--ambar); padding: 12px 16px; border-radius: 10px; font-size: 15px; margin-bottom: 16px; }
+  .modal { position: fixed; inset: 0; background: rgba(11,31,26,.6); display: grid; place-items: center; z-index: 10; }
+  .modal .caja { background: var(--papel); border-radius: 24px; padding: 34px; max-width: 560px; width: calc(100% - 32px); }
+  .modal h2 { margin: 0 0 8px; font-size: 32px; }
+  .personas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .personas button { padding: 22px; border-radius: 18px; border: 2px solid var(--borde); background: var(--lino); font-size: 24px; font-weight: 800; color: var(--tinta); }
+  .personas button:hover { border-color: var(--salvia-f); background: var(--salvia-s); }
+  kbd { background: var(--salvia-s); border-radius: 6px; padding: 1px 7px; font-family: inherit; font-weight: 700; font-size: 13px; }
+  .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 1100px) { .escenario { grid-template-columns: 1fr; } main { grid-template-columns: 260px 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="titulo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E9B577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>Grabadora de voz</div>
+  <div id="quien" style="font-weight:700"></div>
+  <div class="esp"></div>
+  <div class="progreso"><div id="progresoTxt" style="font-size:14px;font-weight:700">—</div><div class="barra"><div id="progresoBarra" style="width:0"></div></div></div>
+  <button class="btn btn-claro" id="exportar" title="Descarga un .zip con la toma elegida de cada sección">⬇ Descargar mis tomas elegidas</button>
+  <button class="btn btn-claro" id="cambiar">Cambiar de persona</button>
+</header>
+<main>
+  <aside id="lista" aria-label="Secciones"></aside>
+  <section class="zona" id="zona" aria-live="polite"></section>
+</main>
+<p id="anuncio" class="solo-lectores" aria-live="assertive"></p>
+
+<script>
+'use strict'
+/* ==========================================================================
+   Pulso · Grabadora de voz por secciones
+   --------------------------------------------------------------------------
+   · Cada sección reproduce su trozo del video MIENTRAS graba el micrófono:
+     la voz queda en el tiempo exacto del video.
+   · Las tomas se guardan en IndexedDB (este navegador). Se pueden escuchar
+     con el video, elegir (★) y borrar.
+   · «Descargar mis tomas elegidas» arma un .zip con la elegida de cada
+     sección y un manifiesto; con eso se mezcla el video final.
+   ========================================================================== */
+
+const $ = (s) => document.querySelector(s)
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const anunciar = (t) => { $('#anuncio').textContent = ''; setTimeout(() => ($('#anuncio').textContent = t), 50) }
+
+let DATOS = null
+let persona = null
+try { persona = localStorage.getItem('pulso.grabadora.persona') } catch {}
+let actual = 0
+let misSecciones = []
+
+/* --- IndexedDB ------------------------------------------------------------ */
+let dbp = null
+function bd() {
+  if (dbp) return dbp
+  dbp = new Promise((ok, mal) => {
+    const r = indexedDB.open('pulso-grabadora', 1)
+    r.onupgradeneeded = () => {
+      const s = r.result.createObjectStore('tomas', { keyPath: 'id', autoIncrement: true })
+      s.createIndex('seccion', 'seccion')
+    }
+    r.onsuccess = () => ok(r.result)
+    r.onerror = () => mal(r.error)
+  })
+  return dbp
+}
+async function tx(modo, fn) {
+  const d = await bd()
+  return new Promise((ok, mal) => {
+    const t = d.transaction('tomas', modo)
+    const res = fn(t.objectStore('tomas'))
+    t.oncomplete = () => ok(res && 'result' in res ? res.result : undefined)
+    t.onerror = () => mal(t.error)
+  })
+}
+const todasLasTomas = () => tx('readonly', (s) => s.getAll())
+const guardarToma = (t) => tx('readwrite', (s) => s.put(t))
+const borrarToma = (id) => tx('readwrite', (s) => s.delete(id))
+
+/* --- Micrófono y nivel ------------------------------------------------------ */
+let flujo = null, ctx = null, analizador = null
+async function microfono() {
+  if (flujo) return flujo
+  flujo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } })
+  ctx = new AudioContext()
+  analizador = ctx.createAnalyser()
+  analizador.fftSize = 512
+  ctx.createMediaStreamSource(flujo).connect(analizador)
+  const datos = new Uint8Array(analizador.fftSize)
+  const pintar = () => {
+    analizador.getByteTimeDomainData(datos)
+    let pico = 0
+    for (const v of datos) pico = Math.max(pico, Math.abs(v - 128))
+    const n = document.querySelector('#nivel div')
+    if (n) n.style.width = Math.min(100, (pico / 128) * 160) + '%'
+    requestAnimationFrame(pintar)
+  }
+  pintar()
+  return flujo
+}
+
+/* --- Frases del teleprompter (mismo ritmo que el video: 2,1 palabras/s) ---- */
+function frases(texto) {
+  const partes = texto.match(/[^.!?:]+[.!?:]+/g)?.map((x) => x.trim()) ?? [texto]
+  let t = 0.6
+  return partes.map((p) => { const d = p.split(/\s+/).length / 2.1; const r = { texto: p, desde: t, hasta: t + d }; t += d; return r })
+}
+
+/* --- Interfaz ---------------------------------------------------------------- */
+function elegirPersona() {
+  const m = document.createElement('div')
+  m.className = 'modal'
+  m.innerHTML = `<div class="caja" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 class="titulo" id="mt">¿Quién va a grabar?</h2>
+    <p>Verás solo tus secciones (y las que se leen juntos). Usa <b>audífonos</b> y Chrome o Edge en la computadora.</p>
+    <div class="personas"><button data-p="Jezel">Jezel</button><button data-p="Rebeca">Rebeca</button></div></div>`
+  document.body.appendChild(m)
+  m.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    persona = b.dataset.p
+    try { localStorage.setItem('pulso.grabadora.persona', persona) } catch {}
+    m.remove()
+    iniciar()
+  }))
+  m.querySelector('button').focus()
+}
+
+async function pintarLista() {
+  const tomas = await todasLasTomas()
+  const lista = $('#lista')
+  let html = ''
+  let bloque = null
+  let listas = 0
+  misSecciones.forEach((s, i) => {
+    if (s.bloque !== bloque) { bloque = s.bloque; html += `<div class="grupo">${esc(bloque)}</div>` }
+    const mias = tomas.filter((t) => t.seccion === s.id && t.persona === persona)
+    const ok = mias.some((t) => t.elegida)
+    if (ok) listas++
+    html += `<button class="item ${i === actual ? 'actual' : ''} ${ok ? 'lista' : ''}" data-i="${i}" aria-current="${i === actual}">
+      <span class="num">${ok ? '✓' : s.n}</span>
+      <span class="txt"><b>${esc(s.texto.slice(0, 60))}…</b><span>${mmss(s.inicio)} · ${Math.round(s.duracion)} s · ${mias.length ? mias.length + (mias.length === 1 ? ' toma' : ' tomas') : 'sin grabar'}</span></span></button>`
+  })
+  lista.innerHTML = html
+  lista.querySelectorAll('.item').forEach((b) => b.addEventListener('click', () => { if (!grabadora) { actual = +b.dataset.i; pintarTodo() } }))
+  $('#progresoTxt').textContent = `${listas} de ${misSecciones.length} secciones listas`
+  $('#progresoBarra').style.width = (listas / misSecciones.length) * 100 + '%'
+}
+
+async function pintarZona() {
+  const s = misSecciones[actual]
+  const tomas = (await todasLasTomas()).filter((t) => t.seccion === s.id && t.persona === persona).sort((a, b) => b.fecha - a.fecha)
+  const fr = frases(s.texto)
+  $('#zona').innerHTML = `
+    <div class="aviso">Las tomas se guardan <b>solo en este navegador</b>. Cuando termines, pulsa <b>«Descargar mis tomas elegidas»</b> y envía el .zip. No borres los datos del navegador antes.</div>
+    <div class="cab"><h1 class="titulo">Sección ${s.n}</h1><span class="chip ${esc(s.voz)}">${esc(s.voz === 'Ambos' ? 'Los dos' : s.voz)}</span>
+      <span style="color:var(--bruma)">${esc(s.bloque)} · empieza en ${mmss(s.inicio)} · dura ${Math.round(s.duracion)} s</span></div>
+    <div class="escenario">
+      <div>
+        <div class="video"><video id="video" src="${esc(s.video)}" preload="auto" playsinline></video>
+          <div class="cuenta titulo" id="cuenta"></div><div class="grabando" id="grabando"><i></i>GRABANDO</div></div>
+        <div class="tiempo" id="tiempo"><div></div></div>
+        <div class="meta"><span id="reloj">0:00</span><span>${mmss(s.duracion)}</span></div>
+        <div class="controles">
+          <button class="rec" id="rec" aria-label="Grabar esta sección (tecla R)"></button>
+          <div><b id="estadoRec">Pulsa el botón rojo o <kbd>R</kbd> para grabar</b><br><span style="font-size:14px;color:var(--bruma)">Cuenta 3‑2‑1, arranca el video y lees al ritmo del subtítulo.</span></div>
+          <div class="esp" style="flex:1"></div>
+          <label style="font-size:14px;color:var(--bruma)">Micrófono <div class="nivel" id="nivel"><div></div></div></label>
+          <label style="font-size:14px;color:var(--bruma)">Volumen del video <input type="range" id="vol" min="0" max="1" step="0.05" value="0.35"></label>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-sec" id="ant" ${actual === 0 ? 'disabled' : ''}>← Anterior</button>
+          <button class="btn btn-sec" id="sig" ${actual === misSecciones.length - 1 ? 'disabled' : ''}>Siguiente →  <kbd>N</kbd></button>
+          <button class="btn btn-sec" id="ensayar">▶ Ver la sección sin grabar</button>
+        </div>
+      </div>
+      <div>
+        <div class="prompter" id="prompter">${fr.map((f, k) => `<span data-k="${k}">${esc(f.texto)}</span> `).join('')}</div>
+        <div class="tomas"><h2 class="titulo">Tus tomas</h2>
+          ${tomas.length ? tomas.map((t, k) => `
+            <div class="toma ${t.elegida ? 'elegida' : ''}">
+              <div class="info"><b>Toma ${tomas.length - k}${t.elegida ? ' · ★ elegida' : ''}</b><span>${(t.duracion).toFixed(1)} s · ${new Date(t.fecha).toLocaleTimeString('es-DO', { hour: 'numeric', minute: '2-digit' })}${t.duracion > s.duracion + 0.5 ? ' · se pasa del tiempo' : ''}</span></div>
+              <button class="btn btn-sec" data-oir="${t.id}">▶ Escuchar con video</button>
+              <button class="btn ${t.elegida ? 'btn-prim' : 'btn-sec'}" data-elegir="${t.id}" aria-pressed="${t.elegida}">★ ${t.elegida ? 'Elegida' : 'Elegir'}</button>
+              <button class="btn btn-sec" data-borrar="${t.id}" aria-label="Borrar toma ${tomas.length - k}">🗑</button>
+            </div>`).join('') : '<div class="vacio">Todavía no has grabado esta sección.</div>'}
+        </div>
+      </div>
+    </div>`
+  const video = $('#video')
+  video.volume = +$('#vol').value
+  $('#vol').addEventListener('input', (e) => (video.volume = +e.target.value))
+  video.addEventListener('timeupdate', () => sincronizar(video, s, fr))
+  $('#rec').addEventListener('click', () => (grabadora ? parar() : grabar()))
+  $('#ant').addEventListener('click', () => mover(-1))
+  $('#sig').addEventListener('click', () => mover(1))
+  $('#ensayar').addEventListener('click', () => { video.currentTime = 0; video.play() })
+  document.querySelectorAll('[data-oir]').forEach((b) => b.addEventListener('click', () => oir(+b.dataset.oir)))
+  document.querySelectorAll('[data-elegir]').forEach((b) => b.addEventListener('click', () => elegir(+b.dataset.elegir)))
+  document.querySelectorAll('[data-borrar]').forEach((b) => b.addEventListener('click', () => borrar(+b.dataset.borrar)))
+}
+
+function sincronizar(video, s, fr) {
+  const t = video.currentTime
+  $('#reloj').textContent = mmss(t)
+  const barra = $('#tiempo')
+  barra.firstElementChild.style.width = Math.min(100, (t / s.duracion) * 100) + '%'
+  document.querySelectorAll('#prompter span').forEach((el, k) => {
+    el.classList.toggle('ya', t >= fr[k].hasta)
+    el.classList.toggle('ahora', t >= fr[k].desde && t < fr[k].hasta)
+  })
+}
+
+function mover(d) {
+  if (grabadora) return
+  actual = Math.max(0, Math.min(misSecciones.length - 1, actual + d))
+  pintarTodo()
+}
+
+async function pintarTodo() { await pintarLista(); await pintarZona() }
+
+/* --- Grabar ---------------------------------------------------------------- */
+let grabadora = null
+async function grabar() {
+  const s = misSecciones[actual]
+  let st
+  try { st = await microfono() } catch (e) {
+    alert('No se pudo usar el micrófono. Revisa que el navegador tenga permiso (icono del candado junto a la dirección).')
+    return
+  }
+  if (ctx.state === 'suspended') await ctx.resume()
+  const video = $('#video')
+  video.pause(); video.currentTime = 0
+  $('#rec').disabled = true
+  const cuenta = $('#cuenta')
+  cuenta.classList.add('ver')
+  for (const n of ['3', '2', '1']) { cuenta.textContent = n; await new Promise((r) => setTimeout(r, 800)) }
+  cuenta.classList.remove('ver')
+
+  const tipo = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find((t) => MediaRecorder.isTypeSupported(t)) || ''
+  const rec = new MediaRecorder(st, tipo ? { mimeType: tipo } : undefined)
+  const trozos = []
+  let tRec = 0, tVideo = 0
+  rec.ondataavailable = (e) => e.data.size && trozos.push(e.data)
+  rec.onstart = () => { tRec = performance.now(); video.play() }
+  video.addEventListener('playing', () => { tVideo = performance.now() }, { once: true })
+  const alTerminar = () => setTimeout(() => grabadora && parar(), 600)
+  video.addEventListener('ended', alTerminar, { once: true })
+  rec.onstop = async () => {
+    const blob = new Blob(trozos, { type: rec.mimeType || tipo || 'audio/webm' })
+    const duracion = (performance.now() - tRec) / 1000
+    const toma = { seccion: s.id, n: s.n, persona, blob, mime: blob.type, duracion, desfase: Math.max(0, (tVideo - tRec) / 1000), fecha: Date.now(), elegida: false }
+    const previas = (await todasLasTomas()).filter((t) => t.seccion === s.id && t.persona === persona)
+    if (!previas.some((t) => t.elegida)) toma.elegida = true   // la primera toma queda elegida
+    await guardarToma(toma)
+    anunciar('Toma guardada.')
+    pintarTodo()
+  }
+  grabadora = { rec, video }
+  rec.start(250)
+  $('#rec').disabled = false
+  $('#rec').classList.add('parar')
+  $('#rec').setAttribute('aria-label', 'Parar la grabación (tecla R)')
+  $('#grabando').classList.add('ver')
+  $('#estadoRec').textContent = 'Grabando… pulsa el cuadrado o R para parar'
+  $('#tiempo').classList.toggle('pasado', false)
+  const vigilar = () => { if (!grabadora) return; $('#tiempo').classList.toggle('pasado', video.currentTime >= s.duracion - 0.2); requestAnimationFrame(vigilar) }
+  vigilar()
+}
+
+function parar() {
+  if (!grabadora) return
+  const { rec, video } = grabadora
+  grabadora = null
+  video.pause()
+  if (rec.state !== 'inactive') rec.stop()
+}
+
+async function oir(id) {
+  const t = (await todasLasTomas()).find((x) => x.id === id)
+  if (!t) return
+  const video = $('#video')
+  const audio = new Audio(URL.createObjectURL(t.blob))
+  video.pause(); video.currentTime = 0
+  audio.currentTime = t.desfase
+  await audio.play()
+  video.play()
+  const cortar = () => { audio.pause() }
+  video.addEventListener('pause', cortar, { once: true })
+  video.addEventListener('ended', cortar, { once: true })
+}
+
+async function elegir(id) {
+  const s = misSecciones[actual]
+  const tomas = (await todasLasTomas()).filter((t) => t.seccion === s.id && t.persona === persona)
+  for (const t of tomas) { const e = t.id === id; if (t.elegida !== e) { t.elegida = e; await guardarToma(t) } }
+  anunciar('Toma elegida.')
+  pintarTodo()
+}
+
+async function borrar(id) {
+  if (!confirm('¿Borrar esta toma? No se puede recuperar.')) return
+  const s = misSecciones[actual]
+  const t = (await todasLasTomas()).find((x) => x.id === id)
+  await borrarToma(id)
+  if (t && t.elegida) {
+    const resto = (await todasLasTomas()).filter((x) => x.seccion === s.id && x.persona === persona).sort((a, b) => b.fecha - a.fecha)
+    if (resto[0]) { resto[0].elegida = true; await guardarToma(resto[0]) }
+  }
+  pintarTodo()
+}
+
+/* --- Exportar: .zip sin compresión, hecho a mano (sin librerías) ----------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return t })()
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0 }
+function zip(archivos) {
+  const enc = new TextEncoder(), partes = [], central = []
+  let off = 0
+  for (const a of archivos) {
+    const nombre = enc.encode(a.nombre), d = a.datos, crc = crc32(d)
+    const h = new DataView(new ArrayBuffer(30))
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true)
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nombre.length, true)
+    partes.push(new Uint8Array(h.buffer), nombre, d)
+    const c = new DataView(new ArrayBuffer(46))
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true)
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, nombre.length, true); c.setUint32(42, off, true)
+    central.push(new Uint8Array(c.buffer), nombre)
+    off += 30 + nombre.length + d.length
+  }
+  const tamC = central.reduce((n, x) => n + x.length, 0)
+  const fin = new DataView(new ArrayBuffer(22))
+  fin.setUint32(0, 0x06054b50, true); fin.setUint16(8, archivos.length, true); fin.setUint16(10, archivos.length, true)
+  fin.setUint32(12, tamC, true); fin.setUint32(16, off, true)
+  return new Blob([...partes, ...central, new Uint8Array(fin.buffer)], { type: 'application/zip' })
+}
+async function exportar() {
+  const tomas = (await todasLasTomas()).filter((t) => t.persona === persona && t.elegida)
+  if (!tomas.length) { alert('Todavía no tienes tomas elegidas.'); return }
+  const faltan = misSecciones.filter((s) => !tomas.some((t) => t.seccion === s.id)).map((s) => s.n)
+  if (faltan.length && !confirm(`Te faltan ${faltan.length} secciones (${faltan.join(', ')}). ¿Descargar de todos modos lo que tienes?`)) return
+  const archivos = [], manifiesto = []
+  for (const t of tomas.sort((a, b) => a.n - b.n)) {
+    const ext = t.mime.includes('mp4') ? 'm4a' : 'webm'
+    const nombre = `${String(t.n).padStart(2, '0')}-${t.seccion}-${persona}.${ext}`
+    archivos.push({ nombre, datos: new Uint8Array(await t.blob.arrayBuffer()) })
+    manifiesto.push({ n: t.n, seccion: t.seccion, persona, archivo: nombre, desfase: +t.desfase.toFixed(3), duracion: +t.duracion.toFixed(3) })
+  }
+  archivos.push({ nombre: 'manifiesto.json', datos: new TextEncoder().encode(JSON.stringify({ persona, fecha: new Date().toISOString(), tomas: manifiesto }, null, 1)) })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(zip(archivos))
+  a.download = `pulso-voces-${persona}.zip`
+  a.click()
+}
+
+/* --- Arranque ------------------------------------------------------------------ */
+function iniciar() {
+  misSecciones = DATOS.secciones.filter((s) => s.voz === persona || s.voz === 'Ambos')
+  actual = 0
+  $('#quien').textContent = `Grabando como ${persona}`
+  pintarTodo()
+}
+document.addEventListener('keydown', (e) => {
+  if (!persona || e.target.closest('input, textarea, select') || e.ctrlKey || e.metaKey) return
+  if (e.key === 'r' || e.key === 'R') { e.preventDefault(); grabadora ? parar() : grabar() }
+  if (e.key === 'n' || e.key === 'N') mover(1)
+})
+$('#cambiar').addEventListener('click', () => { if (!grabadora) elegirPersona() })
+$('#exportar').addEventListener('click', exportar)
+fetch('secciones.json').then((r) => r.json()).then((d) => { DATOS = d; persona ? iniciar() : elegirPersona() })
+  .catch(() => { $('#zona').innerHTML = '<div class="aviso">No se pudo cargar la lista de secciones. Recarga la página.</div>' })
+</script>
+</body>
+</html>
