@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@types/react": "19.2.18",
+    "shiki": "^3.23.0",
     "typescript": "6.0.3"
   }
 }

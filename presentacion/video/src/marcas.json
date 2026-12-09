@@ -172,5 +172,383 @@
    "tipo": "toque",
    "t": 5.221
   }
+ ],
+ "x-bienvenida": [
+  {
+   "tipo": "toque",
+   "t": 3.08
+  },
+  {
+   "tipo": "tecla",
+   "t": 3.975
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.129
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.28
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.433
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.582
+  },
+  {
+   "tipo": "toque",
+   "t": 7.385
+  },
+  {
+   "tipo": "toque",
+   "t": 10.537
+  },
+  {
+   "tipo": "toque",
+   "t": 12.417
+  },
+  {
+   "tipo": "toque",
+   "t": 15.796
+  },
+  {
+   "tipo": "toque",
+   "t": 19.201
+  },
+  {
+   "tipo": "tecla",
+   "t": 20.016
+  },
+  {
+   "tipo": "tecla",
+   "t": 20.168
+  },
+  {
+   "tipo": "toque",
+   "t": 21.776
+  },
+  {
+   "tipo": "tecla",
+   "t": 22.58
+  },
+  {
+   "tipo": "tecla",
+   "t": 22.735
+  },
+  {
+   "tipo": "tecla",
+   "t": 22.891
+  },
+  {
+   "tipo": "toque",
+   "t": 24.557
+  },
+  {
+   "tipo": "tecla",
+   "t": 25.376
+  },
+  {
+   "tipo": "tecla",
+   "t": 25.528
+  },
+  {
+   "tipo": "toque",
+   "t": 27.126
+  },
+  {
+   "tipo": "tecla",
+   "t": 27.93
+  },
+  {
+   "tipo": "tecla",
+   "t": 28.089
+  },
+  {
+   "tipo": "toque",
+   "t": 30.89
+  }
+ ],
+ "x-entrar": [
+  {
+   "tipo": "toque",
+   "t": 3.37
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.2
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.348
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.5
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.65
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.805
+  },
+  {
+   "tipo": "tecla",
+   "t": 4.951
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.102
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.249
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.398
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.546
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.696
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.845
+  },
+  {
+   "tipo": "tecla",
+   "t": 5.996
+  },
+  {
+   "tipo": "tecla",
+   "t": 6.145
+  },
+  {
+   "tipo": "tecla",
+   "t": 6.297
+  },
+  {
+   "tipo": "toque",
+   "t": 7.897
+  },
+  {
+   "tipo": "tecla",
+   "t": 8.707
+  },
+  {
+   "tipo": "tecla",
+   "t": 8.855
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.006
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.15
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.301
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.448
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.596
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.744
+  },
+  {
+   "tipo": "tecla",
+   "t": 9.898
+  },
+  {
+   "tipo": "tecla",
+   "t": 10.044
+  },
+  {
+   "tipo": "tecla",
+   "t": 10.195
+  },
+  {
+   "tipo": "toque",
+   "t": 12.599
+  },
+  {
+   "tipo": "toque",
+   "t": 16.963
+  },
+  {
+   "tipo": "toque",
+   "t": 22.331
+  }
+ ],
+ "x-hoy": [
+  {
+   "tipo": "toque",
+   "t": 7.338
+  },
+  {
+   "tipo": "toque",
+   "t": 11.448
+  },
+  {
+   "tipo": "toque",
+   "t": 14.939
+  }
+ ],
+ "x-historial": [
+  {
+   "tipo": "toque",
+   "t": 4.064
+  },
+  {
+   "tipo": "toque",
+   "t": 7.858
+  },
+  {
+   "tipo": "toque",
+   "t": 11.718
+  }
+ ],
+ "x-citas": [
+  {
+   "tipo": "toque",
+   "t": 7.363
+  },
+  {
+   "tipo": "toque",
+   "t": 10.516
+  },
+  {
+   "tipo": "tecla",
+   "t": 11.355
+  },
+  {
+   "tipo": "tecla",
+   "t": 11.515
+  },
+  {
+   "tipo": "tecla",
+   "t": 11.673
+  },
+  {
+   "tipo": "tecla",
+   "t": 11.833
+  },
+  {
+   "tipo": "tecla",
+   "t": 11.99
+  },
+  {
+   "tipo": "tecla",
+   "t": 12.148
+  },
+  {
+   "tipo": "tecla",
+   "t": 12.301
+  },
+  {
+   "tipo": "tecla",
+   "t": 12.46
+  },
+  {
+   "tipo": "tecla",
+   "t": 12.616
+  },
+  {
+   "tipo": "tecla",
+   "t": 12.769
+  },
+  {
+   "tipo": "tecla",
+   "t": 12.924
+  },
+  {
+   "tipo": "toque",
+   "t": 14.526
+  },
+  {
+   "tipo": "tecla",
+   "t": 15.333
+  },
+  {
+   "tipo": "tecla",
+   "t": 15.493
+  },
+  {
+   "tipo": "tecla",
+   "t": 15.653
+  },
+  {
+   "tipo": "tecla",
+   "t": 15.823
+  },
+  {
+   "tipo": "tecla",
+   "t": 15.979
+  },
+  {
+   "tipo": "tecla",
+   "t": 16.134
+  },
+  {
+   "tipo": "tecla",
+   "t": 16.293
+  },
+  {
+   "tipo": "tecla",
+   "t": 16.446
+  },
+  {
+   "tipo": "tecla",
+   "t": 16.602
+  },
+  {
+   "tipo": "toque",
+   "t": 19.699
+  }
+ ],
+ "x-informe": [
+  {
+   "tipo": "toque",
+   "t": 3.811
+  }
+ ],
+ "x-accesible": [
+  {
+   "tipo": "toque",
+   "t": 4.155
+  },
+  {
+   "tipo": "toque",
+   "t": 7.73
+  },
+  {
+   "tipo": "toque",
+   "t": 11.742
+  },
+  {
+   "tipo": "toque",
+   "t": 16.721
+  },
+  {
+   "tipo": "toque",
+   "t": 20.353
+  }
  ]
 }

@@ -1,0 +1,48 @@
+{
+ "unitarias": [
+  [
+   "tests/rangos.test.ts",
+   10
+  ],
+  [
+   "tests/validaciones.test.ts",
+   13
+  ],
+  [
+   "tests/fechas.test.ts",
+   11
+  ],
+  [
+   "tests/remoto.test.ts",
+   18
+  ],
+  [
+   "tests/adherencia.test.ts",
+   11
+  ],
+  [
+   "tests/storage.test.ts",
+   12
+  ],
+  [
+   "tests/sincronizacion.test.tsx",
+   9
+  ]
+ ],
+ "resumenU": [
+  "Test Files  7 passed | 1 skipped (8)",
+  "Tests  84 passed | 6 skipped (90)"
+ ],
+ "integracion": [
+  "guarda el caso de demostración completo y lo devuelve idéntico",
+  "manda solo las diferencias y el servidor queda igual que la app",
+  "repetir un envío no duplica nada (idempotente)",
+  "RLS: otro usuario no puede ver, cambiar ni borrar los datos ajenos",
+  "sin sesión no se lee nada ni se puede eliminar una cuenta",
+  "«Borrar todos mis datos» vacía la cuenta pero conserva las preferencias"
+ ],
+ "resumenI": [
+  "Tests  6 passed (6)"
+ ],
+ "fechaI": "4 de diciembre de 2026"
+}

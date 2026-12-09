@@ -27,16 +27,17 @@ import { loadFont as cargarPublicSans } from '@remotion/google-fonts/PublicSans'
 import { ESCENAS, INICIO } from './guion'
 import MARCAS from './marcas.json'
 
-const { fontFamily: TITULO } = cargarFraunces('normal', { weights: ['600', '700'], subsets: ['latin'] })
-const { fontFamily: TEXTO } = cargarPublicSans('normal', { weights: ['400', '600', '700', '800'], subsets: ['latin'] })
+export const { fontFamily: TITULO } = cargarFraunces('normal', { weights: ['600', '700'], subsets: ['latin'] })
+export const { fontFamily: TEXTO } = cargarPublicSans('normal', { weights: ['400', '600', '700', '800'], subsets: ['latin'] })
 
-const C = {
+export const C = {
   tinta: '#14312B', tinta2: '#0B1F1A', salvia: '#4E8C7A', salviaFuerte: '#3A6B5C', salviaSuave: '#E3EEEA',
   lino: '#F6F3EC', papel: '#FFFFFF', ambar: '#C87A2C', ambarClaro: '#E9B577', bruma: '#5C6B66',
 }
 
-const DURACION_CLIP: Record<string, number> = {
+export const DURACION_CLIP: Record<string, number> = {
   dosis: 321, registrar: 330, medicamento: 474, historial: 260, informe: 260, accesible: 243, laptop: 245,
+  'x-bienvenida': 1069, 'x-entrar': 776, 'x-hoy': 767, 'x-historial': 740, 'x-citas': 685, 'x-informe': 673, 'x-accesible': 713,
 }
 
 type Marca = { tipo: 'toque' | 'tecla'; t: number }
@@ -44,15 +45,15 @@ const marcas = MARCAS as Record<string, Marca[]>
 
 /* --- utilidades ---------------------------------------------------------- */
 
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const
+export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const
 
-function useResorte(retraso = 0, rigidez = 140, amort = 14) {
+export function useResorte(retraso = 0, rigidez = 140, amort = 14) {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
   return spring({ frame: frame - retraso, fps, config: { damping: amort, stiffness: rigidez, mass: 0.7 } })
 }
 
-function Sfx({ src, en, vol = 1 }: { src: string; en: number; vol?: number }) {
+export function Sfx({ src, en, vol = 1 }: { src: string; en: number; vol?: number }) {
   return (
     <Sequence from={Math.max(0, Math.round(en))} durationInFrames={75} layout="none">
       <Audio src={staticFile(`sfx/${src}`)} volume={vol} />
@@ -61,7 +62,7 @@ function Sfx({ src, en, vol = 1 }: { src: string; en: number; vol?: number }) {
 }
 
 /** Sonido de cada toque y tecla de un clip, alineado con la grabación. */
-function SonidosClip({ clip, desde = 0 }: { clip: string; desde?: number }) {
+export function SonidosClip({ clip, desde = 0 }: { clip: string; desde?: number }) {
   return (
     <>
       {marcas[clip].map((m, i) => (
@@ -72,7 +73,7 @@ function SonidosClip({ clip, desde = 0 }: { clip: string; desde?: number }) {
 }
 
 /** Un clip grabado; al terminar se congela en su último cuadro. */
-function Clip({ nombre, desde = 0, style }: { nombre: string; desde?: number; style?: CSSProperties }) {
+export function Clip({ nombre, desde = 0, style }: { nombre: string; desde?: number; style?: CSSProperties }) {
   const f = useCurrentFrame() - desde
   const largo = DURACION_CLIP[nombre]
   const v = <OffthreadVideo src={staticFile(`clips/${nombre}.mp4`)} muted style={{ width: '100%', height: '100%', objectFit: 'cover', ...style }} />
@@ -86,7 +87,7 @@ function Clip({ nombre, desde = 0, style }: { nombre: string; desde?: number; st
 }
 
 /** Teléfono con la app grabada dentro, con brillo y sombra de producto. */
-function Telefono({ clip, desde = 0, ancho = 385, style }: { clip: string; desde?: number; ancho?: number; style?: CSSProperties }) {
+export function Telefono({ clip, desde = 0, ancho = 385, style }: { clip: string; desde?: number; ancho?: number; style?: CSSProperties }) {
   const alto = ancho * (844 / 390)
   return (
     <div style={{ width: ancho + 30, height: alto + 30, padding: 15, borderRadius: 70, background: 'linear-gradient(145deg,#2A3A35,#0A1411)', boxShadow: '0 60px 120px rgba(11,31,26,0.45), inset 0 0 0 2px #3B4D47', position: 'relative', ...style }}>
@@ -100,7 +101,7 @@ function Telefono({ clip, desde = 0, ancho = 385, style }: { clip: string; desde
 }
 
 /** Laptop con la app de escritorio grabada. */
-function Laptop({ clip, desde = 0, ancho = 1000, style }: { clip: string; desde?: number; ancho?: number; style?: CSSProperties }) {
+export function Laptop({ clip, desde = 0, ancho = 1000, style }: { clip: string; desde?: number; ancho?: number; style?: CSSProperties }) {
   const alto = ancho * (900 / 1440)
   return (
     <div style={{ width: ancho + 60, ...style }}>
@@ -116,7 +117,7 @@ function Laptop({ clip, desde = 0, ancho = 1000, style }: { clip: string; desde?
 }
 
 /** Partículas suaves que suben: dan profundidad a todo el video. */
-function Particulas({ oscuro = false, n = 26 }: { oscuro?: boolean; n?: number }) {
+export function Particulas({ oscuro = false, n = 26 }: { oscuro?: boolean; n?: number }) {
   const f = useCurrentFrame()
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
@@ -131,7 +132,7 @@ function Particulas({ oscuro = false, n = 26 }: { oscuro?: boolean; n?: number }
   )
 }
 
-function Fondo({ oscuro = false }: { oscuro?: boolean }) {
+export function Fondo({ oscuro = false }: { oscuro?: boolean }) {
   const f = useCurrentFrame()
   return (
     <AbsoluteFill style={{ background: oscuro ? `radial-gradient(circle at 30% 20%, #1F4A40, ${C.tinta2} 70%)` : `radial-gradient(circle at 70% 30%, #FFFFFF, ${C.lino} 60%)`, overflow: 'hidden' }}>
@@ -143,11 +144,12 @@ function Fondo({ oscuro = false }: { oscuro?: boolean }) {
 }
 
 /** Entrada con barrido + desenfoque, salida con acercamiento: transición de anuncio. */
-function Escena({ duracion, children, oscuro = false }: { duracion: number; children: ReactNode; oscuro?: boolean }) {
+export function Escena({ duracion, children, oscuro = false }: { duracion: number; children: ReactNode; oscuro?: boolean }) {
   const f = useCurrentFrame()
   const entra = interpolate(f, [0, 12], [1, 0], { ...clamp, easing: Easing.out(Easing.cubic) })
   const sale = interpolate(f, [duracion - 9, duracion], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) })
-  const camara = 1 + f * 0.00028
+  // Acercamiento lento con tope: en escenas largas no debe recortar el contenido.
+  const camara = 1 + 0.035 * Math.min(1, f / Math.max(duracion, 1))
   return (
     <AbsoluteFill style={{ fontFamily: TEXTO, overflow: 'hidden' }}>
       <Fondo oscuro={oscuro} />
@@ -164,7 +166,7 @@ function Escena({ duracion, children, oscuro = false }: { duracion: number; chil
   )
 }
 
-function Palabras({ texto, retraso = 0, tam = 110, color = C.tinta, resaltar = [] as string[], paso = 4 }: { texto: string; retraso?: number; tam?: number; color?: string; resaltar?: string[]; paso?: number }) {
+export function Palabras({ texto, retraso = 0, tam = 110, color = C.tinta, resaltar = [] as string[], paso = 4 }: { texto: string; retraso?: number; tam?: number; color?: string; resaltar?: string[]; paso?: number }) {
   const f = useCurrentFrame()
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: `0 ${tam * 0.26}px`, fontFamily: TITULO, fontWeight: 700, fontSize: tam, lineHeight: 1.06 }}>
@@ -180,7 +182,7 @@ function Palabras({ texto, retraso = 0, tam = 110, color = C.tinta, resaltar = [
   )
 }
 
-function Etiqueta({ children, retraso = 0, claro = false }: { children: ReactNode; retraso?: number; claro?: boolean }) {
+export function Etiqueta({ children, retraso = 0, claro = false }: { children: ReactNode; retraso?: number; claro?: boolean }) {
   const s = useResorte(retraso, 160)
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, padding: '10px 22px', borderRadius: 999, background: claro ? 'rgba(233,181,119,0.16)' : 'rgba(200,122,44,0.12)', color: claro ? C.ambarClaro : C.ambar, fontWeight: 800, fontSize: 28, letterSpacing: 3, textTransform: 'uppercase', transform: `scale(${s})`, opacity: s, marginBottom: 22 }}>
@@ -190,7 +192,7 @@ function Etiqueta({ children, retraso = 0, claro = false }: { children: ReactNod
 }
 
 /** Burbuja que aparece junto al teléfono cuando pasa algo en la app. */
-function Burbuja({ en, children, style, icono = '✓', color = C.salviaFuerte }: { en: number; children: ReactNode; style?: CSSProperties; icono?: string; color?: string }) {
+export function Burbuja({ en, children, style, icono = '✓', color = C.salviaFuerte }: { en: number; children: ReactNode; style?: CSSProperties; icono?: string; color?: string }) {
   const s = useResorte(en, 220, 11)
   const f = useCurrentFrame()
   const flota = Math.sin((f - en) / 14) * 6
@@ -202,7 +204,7 @@ function Burbuja({ en, children, style, icono = '✓', color = C.salviaFuerte }:
   )
 }
 
-function Corazon({ tam, color, grosor = 2.2 }: { tam: number; color: string; grosor?: number }) {
+export function Corazon({ tam, color, grosor = 2.2 }: { tam: number; color: string; grosor?: number }) {
   return (
     <svg width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={grosor} strokeLinecap="round" strokeLinejoin="round">
       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />

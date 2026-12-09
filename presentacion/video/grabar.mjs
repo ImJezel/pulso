@@ -10,7 +10,7 @@
    Salida: presentacion/video/public/clips/*.webm
    ========================================================================== */
 
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import puppeteer from 'puppeteer-core'
 
@@ -140,10 +140,10 @@ async function main() {
   })
   await semilla.close()
 
-  async function pagina({ ancho, alto, escala, tipo }) {
+  async function pagina({ ancho, alto, escala, tipo, semilla = true }) {
     const p = await b.newPage()
     await p.setViewport({ width: ancho, height: alto, deviceScaleFactor: escala })
-    await p.evaluateOnNewDocument((datos) => {
+    if (semilla) await p.evaluateOnNewDocument((datos) => {
       if (!sessionStorage.getItem('sembrado')) {
         localStorage.setItem('pulso.datos.v1', datos)
         sessionStorage.setItem('sembrado', '1')
@@ -155,7 +155,7 @@ async function main() {
 
   async function grabar(nombre, opciones, guion) {
     const p = await pagina(opciones)
-    await p.goto(`${BASE}/${opciones.ruta ?? '#/'}`, { waitUntil: 'networkidle2' })
+    await p.goto(`${opciones.base ?? BASE}/${opciones.ruta ?? '#/'}`, { waitUntil: 'networkidle2' })
     await esperar(900)
     const rec = await p.screencast({ path: `${SALIDA}/${nombre}.webm` })
     MARCAS[nombre] = []
@@ -169,6 +169,87 @@ async function main() {
   }
 
   const TEL = { ancho: 390, alto: 844, escala: 2, tipo: 'dedo' }
+
+  /* Clips largos de la exposición en video (CLIPS=expo): van al ritmo de la
+     narración, con pausas para que se alcance a explicar cada pantalla. */
+  if (process.env.CLIPS === 'expo') {
+    const intentar = async (p, que) => { try { await tocar(p, que) } catch (e) { console.warn('  !', e.message) } }
+
+    await grabar('x-bienvenida', { ...TEL, semilla: false, ruta: '#/bienvenida' }, async (p) => {
+      await esperar(1500)
+      await tocar(p, 'campo:Tu nombre'); await escribir(p, 'María')
+      await esperar(1200); await tocar(p, 'Continuar'); await esperar(1200)
+      await tocar(p, 'Hipertensión'); await tocar(p, 'Diabetes tipo 2')
+      await esperar(1500); await tocar(p, 'Continuar'); await esperar(1500)
+      await tocar(p, 'campo:Sistólica mín.'); await escribir(p, '90')
+      await tocar(p, 'campo:Sistólica máx.'); await escribir(p, '130')
+      await tocar(p, 'campo:Diastólica mín.'); await escribir(p, '60')
+      await tocar(p, 'campo:Diastólica máx.'); await escribir(p, '85')
+      await esperar(1200); await tocar(p, 'Empezar a usar Pulso'); await esperar(2500)
+    })
+
+    await grabar('x-entrar', { ...TEL, semilla: false, base: 'http://localhost:5173', ruta: '#/' }, async (p) => {
+      // Solo se escribe en el formulario: no se envía nada a ningún servidor.
+      await esperar(1800)
+      await tocar(p, 'campo:Correo'); await escribir(p, 'maria@gmail.com')
+      await tocar(p, 'campo:Contraseña'); await escribir(p, 'MiPulso2026')
+      await esperar(800); await tocar(p, 'Mostrar contraseña'); await esperar(2500)
+      await tocar(p, 'Crear una cuenta nueva'); await esperar(3500)
+      await tocar(p, 'Entrar con mi cuenta'); await esperar(2000)
+    })
+
+    await grabar('x-hoy', TEL, async (p) => {
+      await esperar(3000)
+      await desplazar(p, 230, 2500)
+      await tocar(p, 'Tomé'); await esperar(2200)
+      await tocar(p, 'Deshacer'); await esperar(1600)
+      await tocar(p, 'Tomé'); await esperar(2200)
+      await desplazar(p, 600, 3000)
+      await desplazar(p, 500, 3000)
+    })
+
+    await grabar('x-historial', { ...TEL, ruta: '#/historial' }, async (p) => {
+      await esperar(2500)
+      await tocar(p, '7 días'); await esperar(1800)
+      await tocar(p, '90 días'); await esperar(1800)
+      await tocar(p, 'Glucosa'); await esperar(2200)
+      await desplazar(p, 430, 2600)
+      await desplazar(p, 430, 2600)
+      await desplazar(p, 430, 2600)
+    })
+
+    await grabar('x-citas', { ...TEL, ruta: '#/citas' }, async (p) => {
+      await esperar(2000)
+      await desplazar(p, 300, 2000)
+      await desplazar(p, -300, 1200)
+      await intentar(p, 'Agregar'); await esperar(1200)
+      await intentar(p, 'campo:Especialidad'); await escribir(p, 'Cardiología')
+      await intentar(p, 'campo:Médico'); await escribir(p, 'Dra. Peña')
+      await esperar(1500); await intentar(p, 'Cancelar'); await esperar(1200)
+    })
+
+    await grabar('x-informe', { ...TEL, ruta: '#/informe' }, async (p) => {
+      await esperar(2200)
+      await tocar(p, '30 días'); await esperar(1800)
+      for (let i = 0; i < 5; i++) await desplazar(p, 520, 2600)
+    })
+
+    await grabar('x-accesible', { ...TEL, ruta: '#/ajustes' }, async (p) => {
+      await esperar(1500)
+      await desplazar(p, 120, 900)
+      await tocar(p, 'Grande'); await esperar(1600)
+      await tocar(p, 'Muy grande'); await esperar(2000)
+      await tocar(p, 'css:[role="switch"]'); await esperar(3000)
+      await tocar(p, 'css:[role="switch"]'); await esperar(1200)
+      await tocar(p, 'Normal'); await esperar(1500)
+    })
+
+    await b.close()
+    const ruta = resolve('presentacion/video/src/marcas.json')
+    const previas = existsSync(ruta) ? JSON.parse(readFileSync(ruta, 'utf8')) : {}
+    writeFileSync(ruta, JSON.stringify({ ...previas, ...MARCAS }, null, 1))
+    return
+  }
 
   await grabar('dosis', TEL, async (p) => {
     await desplazar(p, 260, 1100)

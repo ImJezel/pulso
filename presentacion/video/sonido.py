@@ -187,3 +187,39 @@ fin = int(SR * 3)
 musica[-fin:] *= np.linspace(1, 0, fin)[:, None]
 guardar("musica.wav", musica, 0.8)
 print("sonidos listos:", sorted(p.name for p in (D / "sfx").iterdir()), "+ musica.wav")
+
+
+# --- música de fondo para la exposición (bucle tranquilo, sin batería) ------
+# Se sintetizan tres vueltas y se guarda la del medio: así las colas de las
+# notas de la vuelta anterior quedan dentro y el bucle no "salta".
+BPM_F = 84
+BEAT_F = 60 / BPM_F
+VUELTA = BEAT_F * 4 * 8  # 8 compases
+NF = int(SR * VUELTA * 3)
+fondo = np.zeros((NF, 2))
+
+
+def poner_f(x, inicio, pan=0.0, vol=1.0):
+    i = int(inicio * SR)
+    if i >= NF:
+        return
+    x = x[: NF - i] * vol
+    fondo[i : i + len(x), 0] += x * (1 - max(0, pan))
+    fondo[i : i + len(x), 1] += x * (1 + min(0, pan))
+
+
+for v in range(3):
+    for k, ac in enumerate(ACORDES * 1):
+        ini = v * VUELTA + k * BEAT_F * 8
+        s = t(BEAT_F * 8 + 1.5)
+        pad = sum(np.sin(2 * np.pi * nota(m + 12) * s * (1 + d)) for m in ac for d in (-0.0015, 0.0015))
+        forma = np.minimum(1, s / 1.5) * np.minimum(1, np.maximum(0, (BEAT_F * 8 + 1.5 - s)) / 1.5)
+        poner_f(bajo(pad * forma, 1600), ini, vol=0.07)
+        for j in range(16):
+            m = (ac + [ac[0] + 12])[(j * 3) % 4] + 12
+            sp = t(0.9)
+            pl = np.sin(2 * np.pi * nota(m) * sp) * env(len(sp), 0.004, 0.35)
+            poner_f(pl, ini + j * BEAT_F / 2, pan=0.3 if j % 2 else -0.3, vol=0.035)
+medio = fondo[int(SR * VUELTA) : int(SR * VUELTA * 2)]
+guardar("fondo.wav", medio, 0.6)
+print("fondo.wav listo:", round(VUELTA, 2), "s")
