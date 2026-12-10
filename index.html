@@ -207,7 +207,7 @@ async function pintarLista() {
   let listas = 0
   misSecciones.forEach((s, i) => {
     if (s.bloque !== bloque) { bloque = s.bloque; html += `<div class="grupo">${esc(bloque)}</div>` }
-    const mias = tomas.filter((t) => t.seccion === s.id && t.persona === persona)
+    const mias = tomas.filter((t) => t.n === s.n && t.persona === persona)
     const ok = mias.some((t) => t.elegida)
     if (ok) listas++
     html += `<button class="item ${i === actual ? 'actual' : ''} ${ok ? 'lista' : ''}" data-i="${i}" aria-current="${i === actual}">
@@ -222,12 +222,17 @@ async function pintarLista() {
 
 async function pintarZona() {
   const s = misSecciones[actual]
-  const tomas = (await todasLasTomas()).filter((t) => t.seccion === s.id && t.persona === persona).sort((a, b) => b.fecha - a.fecha)
+  const tomas = (await todasLasTomas()).filter((t) => t.n === s.n && t.persona === persona).sort((a, b) => b.fecha - a.fecha)
   const fr = frases(s.texto)
   $('#zona').innerHTML = `
     <div class="aviso">Las tomas se guardan <b>solo en este navegador</b>. Cuando termines, pulsa <b>«Descargar mis tomas elegidas»</b> y envía el .zip. No borres los datos del navegador antes.</div>
     <div class="cab"><h1 class="titulo">Sección ${s.n}</h1><span class="chip ${esc(s.voz)}">${esc(s.voz === 'Ambos' ? 'Los dos' : s.voz)}</span>
       <span style="color:var(--bruma)">${esc(s.bloque)} · empieza en ${mmss(s.inicio)} · dura ${Math.round(s.duracion)} s</span></div>
+    ${s.voz === 'Ambos' ? `<div class="aviso" style="background:#E3EEEA;border-color:#3A6B5C">${companero(s)
+      ? `Esta sección se lee <b>a la vez</b>. Mientras grabas escucharás la toma de <b>${esc(companero(s).persona)}</b>; habla al mismo ritmo.`
+      : persona === 'Jezel'
+        ? 'Esta sección se lee <b>a la vez</b>. Grábala tú primero: Rebeca escuchará tu toma mientras graba la suya.'
+        : 'Esta sección se lee <b>a la vez</b>. Jezel todavía no la ha grabado; puedes grabar la tuya igual.'}</div>` : ''}
     <div class="escenario">
       <div>
         <div class="video"><video id="video" src="${esc(s.video)}" preload="auto" playsinline></video>
@@ -267,7 +272,7 @@ async function pintarZona() {
   $('#rec').addEventListener('click', () => (grabadora ? parar() : grabar()))
   $('#ant').addEventListener('click', () => mover(-1))
   $('#sig').addEventListener('click', () => mover(1))
-  $('#ensayar').addEventListener('click', () => { video.currentTime = 0; video.play() })
+  $('#ensayar').addEventListener('click', () => { video.currentTime = 0; vozCompanero(s, video); video.play() })
   document.querySelectorAll('[data-oir]').forEach((b) => b.addEventListener('click', () => oir(+b.dataset.oir)))
   document.querySelectorAll('[data-elegir]').forEach((b) => b.addEventListener('click', () => elegir(+b.dataset.elegir)))
   document.querySelectorAll('[data-borrar]').forEach((b) => b.addEventListener('click', () => borrar(+b.dataset.borrar)))
@@ -291,6 +296,23 @@ function mover(d) {
 }
 
 async function pintarTodo() { await pintarLista(); await pintarZona() }
+
+/* --- Voz del compañero en las secciones de los dos ----------------------- */
+// En una sección «Los dos», quien graba escucha la toma ya elegida del otro,
+// alineada con el video, para hablar a la vez. La mezcla final suma las dos.
+const companero = (s) => (s.acompanantes || []).find((a) => a.persona !== persona) || null
+function vozCompanero(s, video) {
+  const c = companero(s)
+  if (!c) return null
+  const audio = new Audio(c.archivo)
+  audio.preload = 'auto'
+  const arrancar = () => { audio.currentTime = c.desfase; audio.play().catch(() => {}) }
+  video.addEventListener('playing', arrancar, { once: true })
+  const cortar = () => audio.pause()
+  video.addEventListener('pause', cortar, { once: true })
+  video.addEventListener('ended', cortar, { once: true })
+  return audio
+}
 
 /* --- Grabar ---------------------------------------------------------------- */
 let grabadora = null
@@ -317,13 +339,14 @@ async function grabar() {
   rec.ondataavailable = (e) => e.data.size && trozos.push(e.data)
   rec.onstart = () => { tRec = performance.now(); video.play() }
   video.addEventListener('playing', () => { tVideo = performance.now() }, { once: true })
+  vozCompanero(s, video)
   const alTerminar = () => setTimeout(() => grabadora && parar(), 600)
   video.addEventListener('ended', alTerminar, { once: true })
   rec.onstop = async () => {
     const blob = new Blob(trozos, { type: rec.mimeType || tipo || 'audio/webm' })
     const duracion = (performance.now() - tRec) / 1000
     const toma = { seccion: s.id, n: s.n, persona, blob, mime: blob.type, duracion, desfase: Math.max(0, (tVideo - tRec) / 1000), fecha: Date.now(), elegida: false }
-    const previas = (await todasLasTomas()).filter((t) => t.seccion === s.id && t.persona === persona)
+    const previas = (await todasLasTomas()).filter((t) => t.n === s.n && t.persona === persona)
     if (!previas.some((t) => t.elegida)) toma.elegida = true   // la primera toma queda elegida
     await guardarToma(toma)
     anunciar('Toma guardada.')
@@ -356,6 +379,7 @@ async function oir(id) {
   const audio = new Audio(URL.createObjectURL(t.blob))
   video.pause(); video.currentTime = 0
   audio.currentTime = t.desfase
+  vozCompanero(misSecciones[actual], video)
   await audio.play()
   video.play()
   const cortar = () => { audio.pause() }
@@ -365,7 +389,7 @@ async function oir(id) {
 
 async function elegir(id) {
   const s = misSecciones[actual]
-  const tomas = (await todasLasTomas()).filter((t) => t.seccion === s.id && t.persona === persona)
+  const tomas = (await todasLasTomas()).filter((t) => t.n === s.n && t.persona === persona)
   for (const t of tomas) { const e = t.id === id; if (t.elegida !== e) { t.elegida = e; await guardarToma(t) } }
   anunciar('Toma elegida.')
   pintarTodo()
@@ -377,7 +401,7 @@ async function borrar(id) {
   const t = (await todasLasTomas()).find((x) => x.id === id)
   await borrarToma(id)
   if (t && t.elegida) {
-    const resto = (await todasLasTomas()).filter((x) => x.seccion === s.id && x.persona === persona).sort((a, b) => b.fecha - a.fecha)
+    const resto = (await todasLasTomas()).filter((x) => x.n === s.n && x.persona === persona).sort((a, b) => b.fecha - a.fecha)
     if (resto[0]) { resto[0].elegida = true; await guardarToma(resto[0]) }
   }
   pintarTodo()
@@ -410,7 +434,7 @@ function zip(archivos) {
 async function exportar() {
   const tomas = (await todasLasTomas()).filter((t) => t.persona === persona && t.elegida)
   if (!tomas.length) { alert('Todavía no tienes tomas elegidas.'); return }
-  const faltan = misSecciones.filter((s) => !tomas.some((t) => t.seccion === s.id)).map((s) => s.n)
+  const faltan = misSecciones.filter((s) => !tomas.some((t) => t.n === s.n)).map((s) => s.n)
   if (faltan.length && !confirm(`Te faltan ${faltan.length} secciones (${faltan.join(', ')}). ¿Descargar de todos modos lo que tienes?`)) return
   const archivos = [], manifiesto = []
   for (const t of tomas.sort((a, b) => a.n - b.n)) {
