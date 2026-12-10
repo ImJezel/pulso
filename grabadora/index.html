@@ -51,6 +51,8 @@
   .cuenta.ver { display: grid; }
   .grabando { position: absolute; top: 14px; left: 14px; display: none; align-items: center; gap: 8px; background: var(--ladrillo); color: #fff; font-weight: 800; padding: 6px 14px; border-radius: 999px; }
   .grabando.ver { display: flex; }
+  .sonando { display: none; background: var(--salvia-f); color: #fff; font-weight: 800; padding: 6px 14px; border-radius: 999px; }
+  .sonando.ver { display: inline-block; }
   .grabando i { width: 12px; height: 12px; border-radius: 50%; background: #fff; animation: lat 1s infinite; }
   @keyframes lat { 50% { opacity: .2; } }
   .tiempo { height: 12px; border-radius: 6px; background: var(--borde); margin-top: 12px; position: relative; overflow: hidden; }
@@ -89,6 +91,7 @@
 <header>
   <div class="titulo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E9B577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>Grabadora de voz</div>
   <div id="quien" style="font-weight:700"></div>
+  <span style="font-size:13px;opacity:.7" title="Si no ves la versión más reciente, recarga con Ctrl + F5">versión 3</span>
   <div class="esp"></div>
   <div class="progreso"><div id="progresoTxt" style="font-size:14px;font-weight:700">—</div><div class="barra"><div id="progresoBarra" style="width:0"></div></div></div>
   <button class="btn btn-claro" id="exportar" title="Descarga un .zip con la toma elegida de cada sección">⬇ Descargar mis tomas elegidas</button>
@@ -230,6 +233,7 @@ async function pintarZona() {
       <span style="color:var(--bruma)">${esc(s.bloque)} · empieza en ${mmss(s.inicio)} · dura ${Math.round(s.duracion)} s</span></div>
     ${s.voz === 'Ambos' ? `<div class="aviso" style="background:#E3EEEA;border-color:#3A6B5C">${companero(s)
       ? `Esta sección se lee <b>a la vez</b>. Mientras grabas escucharás la toma de <b>${esc(companero(s).persona)}</b>; habla al mismo ritmo.`
+        + `<div style="display:flex;gap:16px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="sonando" id="sonandoComp">🔊 Suena la voz de ${esc(companero(s).persona)}</span><label style="font-size:14px">Volumen de ${esc(companero(s).persona)} <input type="range" id="volComp" min="0" max="1" step="0.05" value="1"></label></div>`
       : persona === 'Jezel'
         ? 'Esta sección se lee <b>a la vez</b>. Grábala tú primero: Rebeca escuchará tu toma mientras graba la suya.'
         : 'Esta sección se lee <b>a la vez</b>. Jezel todavía no la ha grabado; puedes grabar la tuya igual.'}</div>` : ''}
@@ -304,9 +308,18 @@ const companero = (s) => (s.acompanantes || []).find((a) => a.persona !== person
 function vozCompanero(s, video) {
   const c = companero(s)
   if (!c) return null
-  const audio = new Audio(c.archivo)
+  const audio = new Audio(c.archivo + '?v=3')
   audio.preload = 'auto'
-  const arrancar = () => { audio.currentTime = c.desfase; audio.play().catch(() => {}) }
+  audio.volume = +(document.querySelector('#volComp')?.value ?? 1)
+  const chip = document.querySelector('#sonandoComp')
+  audio.addEventListener('playing', () => chip && chip.classList.add('ver'))
+  audio.addEventListener('pause', () => chip && chip.classList.remove('ver'))
+  audio.addEventListener('ended', () => chip && chip.classList.remove('ver'))
+  document.querySelector('#volComp')?.addEventListener('input', (e) => (audio.volume = +e.target.value))
+  const arrancar = () => {
+    audio.currentTime = c.desfase
+    audio.play().catch(() => alert(`El navegador no dejó reproducir la voz de ${c.persona}. Toca la página una vez y vuelve a intentarlo.`))
+  }
   video.addEventListener('playing', arrancar, { once: true })
   const cortar = () => audio.pause()
   video.addEventListener('pause', cortar, { once: true })
@@ -464,7 +477,7 @@ document.addEventListener('keydown', (e) => {
 })
 $('#cambiar').addEventListener('click', () => { if (!grabadora) elegirPersona() })
 $('#exportar').addEventListener('click', exportar)
-fetch('secciones.json').then((r) => r.json()).then((d) => { DATOS = d; persona ? iniciar() : elegirPersona() })
+fetch('secciones.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((d) => { DATOS = d; persona ? iniciar() : elegirPersona() })
   .catch(() => { $('#zona').innerHTML = '<div class="aviso">No se pudo cargar la lista de secciones. Recarga la página.</div>' })
 </script>
 </body>
