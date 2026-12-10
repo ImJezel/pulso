@@ -14,7 +14,8 @@ import json, pathlib, subprocess, sys, tempfile, zipfile
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 VIDEO = RAIZ / "presentacion/video/salida/Pulso-exposicion.mp4"
 SALIDA = RAIZ / "presentacion/video/salida/Pulso-exposicion-final.mp4"
-SECCIONES = {s["id"]: s for s in json.loads((RAIZ / "grabadora/secciones.json").read_text(encoding="utf-8"))["secciones"]}
+# Se identifican por número: hay ids repetidos entre el anuncio y la exposición (p. ej. «cierre»).
+SECCIONES = {s["n"]: s for s in json.loads((RAIZ / "grabadora/secciones.json").read_text(encoding="utf-8"))["secciones"]}
 
 
 def main(zips):
@@ -30,19 +31,20 @@ def main(zips):
     if not tomas:
         sys.exit("No hay tomas en los .zip")
 
-    faltan = sorted({s["n"] for s in SECCIONES.values()} - {t["n"] for t in tomas})
+    faltan = sorted(set(SECCIONES) - {t["n"] for t in tomas})
     print(f"{len(tomas)} tomas · secciones sin voz: {faltan or 'ninguna'}")
 
     entradas = ["-i", str(VIDEO)]
     filtros = []
     for k, t in enumerate(tomas, start=1):
-        s = SECCIONES[t["seccion"]]
+        s = SECCIONES[t["n"]]
         retraso = int(round(s["inicio"] * 1000))
         entradas += ["-i", str(t["ruta"])]
-        # Se recorta el desfase (la voz empieza justo con el video de su sección),
+        # Se recorta el desfase (la voz empieza justo con el video de su sección) y lo
+        # que pase del final de la sección, para que nunca pise la siguiente;
         # se limpia el retumbe de baja frecuencia y se coloca en su segundo.
         filtros.append(
-            f"[{k}:a]atrim=start={t['desfase']:.3f},asetpts=PTS-STARTPTS,highpass=f=80,"
+            f"[{k}:a]atrim=start={t['desfase']:.3f}:end={t['desfase'] + s['duracion']:.3f},asetpts=PTS-STARTPTS,highpass=f=80,"
             f"loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000,adelay={retraso}|{retraso}[v{k}]"
         )
     voces = "".join(f"[v{k}]" for k in range(1, len(tomas) + 1))

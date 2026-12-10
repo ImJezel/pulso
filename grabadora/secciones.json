@@ -89,7 +89,14 @@
    "texto": "Pulso. Hecho por Jezel Pujols y Rebeca Astacio, para el ITLA.",
    "inicio": 76,
    "duracion": 8.0,
-   "video": "v/09-cierre.mp4"
+   "video": "v/09-cierre.mp4",
+   "acompanantes": [
+    {
+     "persona": "Jezel",
+     "archivo": "voces/09-cierre-Jezel.webm",
+     "desfase": 0
+    }
+   ]
   },
   {
    "n": 10,
