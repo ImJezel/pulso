@@ -12,9 +12,8 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
-  Freeze,
   interpolate,
-  OffthreadVideo,
+  Img,
   random,
   Sequence,
   spring,
@@ -72,17 +71,20 @@ export function SonidosClip({ clip, desde = 0 }: { clip: string; desde?: number 
   )
 }
 
-/** Un clip grabado; al terminar se congela en su último cuadro. */
+/**
+ * Un clip grabado, dibujado desde su secuencia de imágenes (public/seq/<clip>/0001.jpg…).
+ * Antes era <OffthreadVideo>, pero en esta máquina extraer cada cuadro del MP4
+ * tardaba de 6 a 18 s; una imagen ya hecha carga en milisegundos. Antes de
+ * empezar muestra el primer cuadro y al terminar se queda en el último.
+ */
 export function Clip({ nombre, desde = 0, style }: { nombre: string; desde?: number; style?: CSSProperties }) {
-  const f = useCurrentFrame() - desde
   const largo = DURACION_CLIP[nombre]
-  const v = <OffthreadVideo src={staticFile(`clips/${nombre}.mp4`)} muted style={{ width: '100%', height: '100%', objectFit: 'cover', ...style }} />
-  if (f < 0) return <Freeze frame={0}>{v}</Freeze>
-  if (f >= largo - 1) return <Freeze frame={largo - 2}>{v}</Freeze>
+  const i = Math.min(Math.max(useCurrentFrame() - desde, 0), largo - 1)
   return (
-    <Sequence from={desde} layout="none">
-      {v}
-    </Sequence>
+    <Img
+      src={staticFile(`seq/${nombre}/${String(i + 1).padStart(4, '0')}.jpg`)}
+      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', ...style }}
+    />
   )
 }
 
@@ -136,8 +138,10 @@ export function Fondo({ oscuro = false }: { oscuro?: boolean }) {
   const f = useCurrentFrame()
   return (
     <AbsoluteFill style={{ background: oscuro ? `radial-gradient(circle at 30% 20%, #1F4A40, ${C.tinta2} 70%)` : `radial-gradient(circle at 70% 30%, #FFFFFF, ${C.lino} 60%)`, overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', width: 1000, height: 1000, borderRadius: '50%', filter: 'blur(140px)', background: oscuro ? 'rgba(78,140,122,0.35)' : 'rgba(78,140,122,0.20)', left: -300 + Math.sin(f / 50) * 90, top: -400 + Math.cos(f / 60) * 70 }} />
-      <div style={{ position: 'absolute', width: 800, height: 800, borderRadius: '50%', filter: 'blur(140px)', background: oscuro ? 'rgba(200,122,44,0.20)' : 'rgba(200,122,44,0.14)', right: -200 + Math.cos(f / 45) * 80, bottom: -350 + Math.sin(f / 55) * 70 }} />
+      {/* Manchas de luz con degradado radial: el mismo efecto que un blur(140px),
+          pero sin filtro, que es carísimo de dibujar en cada cuadro. */}
+      <div style={{ position: 'absolute', width: 1400, height: 1400, background: `radial-gradient(circle, ${oscuro ? 'rgba(78,140,122,0.35)' : 'rgba(78,140,122,0.20)'} 0%, transparent 62%)`, left: -500 + Math.sin(f / 50) * 90, top: -600 + Math.cos(f / 60) * 70 }} />
+      <div style={{ position: 'absolute', width: 1200, height: 1200, background: `radial-gradient(circle, ${oscuro ? 'rgba(200,122,44,0.20)' : 'rgba(200,122,44,0.14)'} 0%, transparent 62%)`, right: -400 + Math.cos(f / 45) * 80, bottom: -550 + Math.sin(f / 55) * 70 }} />
       <Particulas oscuro={oscuro} />
     </AbsoluteFill>
   )
@@ -156,7 +160,8 @@ export function Escena({ duracion, children, oscuro = false }: { duracion: numbe
       <AbsoluteFill
         style={{
           transform: `translateX(${entra * 220}px) scale(${camara + sale * 0.12})`,
-          filter: `blur(${entra * 18 + sale * 14}px)`,
+          // El desenfoque solo existe durante la transición; el resto del tiempo, ningún filtro.
+          filter: entra + sale > 0.001 ? `blur(${entra * 18 + sale * 14}px)` : 'none',
           opacity: 1 - sale * 0.9,
         }}
       >
