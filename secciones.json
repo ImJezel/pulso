@@ -346,7 +346,14 @@
    "texto": "Gracias por su atención. Somos Jezel Pujols y Rebeca Astacio, y esto fue Pulso: tu libreta de salud, siempre contigo.",
    "inicio": 973.1,
    "duracion": 13.0,
-   "video": "v/34-cierre.mp4"
+   "video": "v/34-cierre.mp4",
+   "acompanantes": [
+    {
+     "persona": "Jezel",
+     "archivo": "voces/34-cierre-Jezel.webm",
+     "desfase": 0.001
+    }
+   ]
   }
  ]
 }
