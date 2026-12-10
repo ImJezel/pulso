@@ -17,7 +17,7 @@
 
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { HeartPulse, LogIn, UserPlus } from 'lucide-react'
+import { HeartPulse, LogIn, PlayCircle, UserPlus } from 'lucide-react'
 import { useSesion, LARGO_MINIMO_CONTRASENA } from '../context/SesionContext'
 import { validarCredenciales } from '../lib/validaciones'
 import Boton from '../components/Boton'
@@ -27,7 +27,7 @@ import { CampoTexto } from '../components/Campos'
 type Modo = 'entrar' | 'crear'
 
 export default function Entrar() {
-  const { entrar, crearCuenta } = useSesion()
+  const { entrar, crearCuenta, probarSinCuenta } = useSesion()
   const [modo, setModo] = useState<Modo>('entrar')
   const [correo, setCorreo] = useState('')
   const [contrasena, setContrasena] = useState('')
@@ -141,6 +141,23 @@ export default function Entrar() {
             {creando ? 'Entrar con mi cuenta' : 'Crear una cuenta nueva'}
           </Boton>
         </div>
+      </Tarjeta>
+
+      <Tarjeta className="mt-4 px-4 py-5 text-center sm:px-6">
+        <p className="font-semibold text-tinta">¿Solo quieres verla?</p>
+        <p className="mt-1 mb-3 text-[0.95rem] text-bruma-texto">
+          Entra con datos de ejemplo, sin registrarte. Lo que anotes se queda solo en este
+          dispositivo.
+        </p>
+        <Boton
+          variante="primario"
+          tamano="grande"
+          anchoCompleto
+          onClick={probarSinCuenta}
+          icono={<PlayCircle size={20} aria-hidden="true" />}
+        >
+          Probar sin cuenta
+        </Boton>
       </Tarjeta>
 
       <p className="mt-5 text-center text-[0.9rem] leading-relaxed text-bruma-texto">

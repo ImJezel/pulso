@@ -4,6 +4,8 @@
 
 Aplicación web progresiva (PWA) para personas con **hipertensión y diabetes tipo 2**: recuerda las dosis y registra cuáles se tomaron, guarda la presión, la glucosa y el peso comparándolos con el rango que definió el médico, y genera un informe imprimible para llevar a la consulta.
 
+**Pruébala en línea:** <https://pulso-itla.vercel.app> — pulsa «Probar sin cuenta» para entrar con datos de ejemplo, sin registrarte.
+
 **Instituto Tecnológico de Las Américas (ITLA)** · Interacción Humano-Computadora · Sección 2026-C-2
 Facilitadora: Eduandy Isabel Cruz Abreu
 

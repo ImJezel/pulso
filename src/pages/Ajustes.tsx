@@ -74,7 +74,7 @@ const num = (v: string): number | null => {
 
 export default function Ajustes() {
   const { estado, despachar, despacharConDeshacer, anunciar, sync } = usePulso()
-  const { configurado, usuario, salir, cambiarContrasena, eliminarCuenta } = useSesion()
+  const { configurado, usuario, invitado, salirDeLaPrueba, salir, cambiarContrasena, eliminarCuenta } = useSesion()
   const conCuenta = configurado && usuario !== null
   const p = estado.preferencias
   const perfil = estado.perfil
@@ -302,6 +302,22 @@ export default function Ajustes() {
           </div>
         </Tarjeta>
       </section>
+
+      {/* --- Prueba sin cuenta --------------------------------------------- */}
+      {configurado && !usuario && invitado && (
+        <section aria-labelledby="t-prueba">
+          <TituloSeccion id="t-prueba">Estás probando Pulso</TituloSeccion>
+          <Tarjeta className="space-y-3 px-4 py-4">
+            <p className="text-bruma-texto">
+              Entraste sin cuenta: lo que anotes se guarda solo en este dispositivo. Para tener tus
+              datos en la nube y en otros dispositivos, crea una cuenta.
+            </p>
+            <Boton onClick={salirDeLaPrueba} icono={<LogOut size={18} aria-hidden="true" />}>
+              Crear cuenta o entrar
+            </Boton>
+          </Tarjeta>
+        </section>
+      )}
 
       {/* --- Cuenta -------------------------------------------------------- */}
       {conCuenta && (

@@ -182,10 +182,10 @@ function Marco() {
 }
 
 function Raiz() {
-  const { configurado, cargando, usuario } = useSesion()
+  const { configurado, cargando, usuario, invitado } = useSesion()
 
   if (configurado && cargando) return <PantallaEspera mensaje="Abriendo Pulso…" />
-  if (configurado && !usuario) {
+  if (configurado && !usuario && !invitado) {
     return (
       <main id="contenido" tabIndex={-1} className="min-h-dvh outline-none">
         <Entrar />

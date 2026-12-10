@@ -10,13 +10,22 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase, supabaseConfigurado } from '../lib/supabase'
-import { olvidarUsuario } from '../lib/storage'
+import { CLAVE, cargar, guardar, olvidarUsuario } from '../lib/storage'
+import { generarDatosDemo } from '../lib/demo'
+
+/* «Probar sin cuenta»: la demo pública entra sin registrarse. Los datos se
+   quedan en el dispositivo (clave local, sin sincronizar). */
+const CLAVE_INVITADO = 'pulso.invitado'
 
 export const LARGO_MINIMO_CONTRASENA = 8
 
 interface ValorSesion {
   /** false = no hay Supabase configurado: modo local, sin cuentas. */
   configurado: boolean
+  /** Está probando la app sin cuenta: datos solo en este dispositivo. */
+  invitado: boolean
+  probarSinCuenta: () => void
+  salirDeLaPrueba: () => void
   /** Mientras se lee la sesión guardada en el dispositivo. */
   cargando: boolean
   usuario: User | null
@@ -59,6 +68,19 @@ export function traducirError(e: { message?: string; code?: string; status?: num
 export function SesionProvider({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState<User | null>(null)
   const [cargando, setCargando] = useState(supabaseConfigurado)
+  const [invitado, setInvitado] = useState(() => localStorage.getItem(CLAVE_INVITADO) === '1')
+
+  const probarSinCuenta = useCallback(() => {
+    // La primera vez se abre con el caso ficticio, para ver la app llena.
+    if (cargar(CLAVE).perfil === null) guardar(generarDatosDemo(), CLAVE)
+    localStorage.setItem(CLAVE_INVITADO, '1')
+    setInvitado(true)
+  }, [])
+
+  const salirDeLaPrueba = useCallback(() => {
+    localStorage.removeItem(CLAVE_INVITADO)
+    setInvitado(false)
+  }, [])
 
   useEffect(() => {
     if (!supabase) return
@@ -83,18 +105,20 @@ export function SesionProvider({ children }: { children: ReactNode }) {
   const entrar = useCallback(async (correo: string, contrasena: string) => {
     if (!supabase) return null
     const { error } = await supabase.auth.signInWithPassword({ email: correo.trim(), password: contrasena })
+    if (!error) salirDeLaPrueba()
     return error ? traducirError(error) : null
-  }, [])
+  }, [salirDeLaPrueba])
 
   const crearCuenta = useCallback(async (correo: string, contrasena: string) => {
     if (!supabase) return null
     const { data, error } = await supabase.auth.signUp({ email: correo.trim(), password: contrasena })
     if (error) return traducirError(error)
+    if (data.session) salirDeLaPrueba()
     // Si el proyecto exige confirmar el correo, signUp no abre sesión.
     if (!data.session)
       return 'Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego vuelve aquí para entrar.'
     return null
-  }, [])
+  }, [salirDeLaPrueba])
 
   const salir = useCallback(async () => {
     if (!supabase) return
@@ -123,6 +147,9 @@ export function SesionProvider({ children }: { children: ReactNode }) {
   const valor = useMemo<ValorSesion>(
     () => ({
       configurado: supabaseConfigurado,
+      invitado,
+      probarSinCuenta,
+      salirDeLaPrueba,
       cargando,
       usuario,
       entrar,
@@ -131,7 +158,7 @@ export function SesionProvider({ children }: { children: ReactNode }) {
       cambiarContrasena,
       eliminarCuenta,
     }),
-    [cargando, usuario, entrar, crearCuenta, salir, cambiarContrasena, eliminarCuenta],
+    [invitado, probarSinCuenta, salirDeLaPrueba, cargando, usuario, entrar, crearCuenta, salir, cambiarContrasena, eliminarCuenta],
   )
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>
